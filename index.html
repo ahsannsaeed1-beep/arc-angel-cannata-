@@ -80,7 +80,7 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 
 /* ---------- split layout ---------- */
 .stage{margin-left:var(--rail)}
-.split{display:grid;grid-template-columns:58% 42%;align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,58%) minmax(0,42%);align-items:start}
 .visual{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--petrol-2)}
 .visual .plate{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
 .visual .plate.on{opacity:1}
@@ -163,6 +163,7 @@ h2 em{font-style:italic;color:var(--copper-2)}
 .featured .f-art{position:relative;overflow:hidden}
 .featured .f-art img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
 .featured:hover .f-art img{transform:scale(1.045)}
+.f-art-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--parchment-2);background:linear-gradient(0deg,rgba(11,32,41,.82),transparent)}
 .featured .f-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 6px 6px;flex-wrap:wrap}
 .featured .f-title{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--parchment)}
 .featured .f-sub{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(215,198,163,.65)}
@@ -181,8 +182,8 @@ h2 em{font-style:italic;color:var(--copper-2)}
 .link-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;
   border-bottom:1px solid rgba(215,198,163,.18);padding:19px 4px;color:var(--parchment-2);text-decoration:none;transition:padding-left .3s,background .3s}
 .link-row:hover{padding-left:12px;background:rgba(215,198,163,.05)}
-.link-row .lr-name{font-family:var(--serif);font-size:23px}
-.link-row .lr-note{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-2);white-space:nowrap}
+.link-row .lr-name{font-family:var(--serif);font-size:23px;flex:1 1 auto;min-width:0}
+.link-row .lr-note{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-2);text-align:right;flex:0 1 auto;min-width:0}
 .link-row .lr-arrow{font-family:var(--serif);font-size:22px;color:var(--copper-2)}
 .tracks{margin-top:36px}
 .tracks h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:24px;margin:0 0 8px;color:var(--parchment)}
@@ -191,14 +192,15 @@ h2 em{font-style:italic;color:var(--copper-2)}
 .track .t-time{margin-left:auto;font-size:12px;letter-spacing:.18em;color:rgba(215,198,163,.6)}
 
 /* gallery */
-.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;align-items:start}
+.gallery-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:40px;align-items:start}
 .g-item{margin:0;cursor:pointer;display:flex;flex-direction:column}
 .g-item .g-frame{width:100%;aspect-ratio:1/1;flex:none;overflow:hidden;border:1px solid rgba(16,44,53,.35);outline:1px solid rgba(182,106,67,.5);outline-offset:5px}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
 .g-item:hover img,.g-item:focus-visible img{transform:scale(1.06)}
 .g-item figcaption{margin-top:16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.g-item figcaption>span{min-width:0;flex:1 1 auto}
 .g-item .g-title{font-family:var(--serif);font-style:italic;font-size:18px;color:#24363F}
-.g-item .g-no{font-size:10px;letter-spacing:.26em;color:#9A5636;white-space:nowrap}
+.g-item .g-no{font-size:10px;letter-spacing:.26em;color:#9A5636;white-space:nowrap;flex:none}
 
 /* reviews */
 .review-stage{margin-top:44px;text-align:left;position:relative;padding-left:8px}
@@ -240,15 +242,30 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 .foot-brand em{color:var(--copper-2)}
 .foot-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:rgba(215,198,163,.75);margin-top:8px}
 .socials{display:flex;flex-wrap:wrap;gap:10px}
-.socials button{background:transparent;border:1px solid rgba(215,198,163,.4);color:var(--parchment-2);padding:10px 18px;
+.socials a,.socials button{background:transparent;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(215,198,163,.4);color:var(--parchment-2);padding:10px 18px;
   font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,border-color .3s}
-.socials button:hover{background:rgba(182,106,67,.25);border-color:var(--copper)}
+.socials a:hover,.socials button:hover{background:rgba(182,106,67,.25);border-color:var(--copper)}
 .foot-bar{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:14px;white-space:nowrap;
   border-top:1px solid rgba(215,198,163,.18);padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   font-size:12px;letter-spacing:.08em;color:rgba(215,198,163,.75)}
 .foot-bar a{color:var(--parchment-2);text-decoration:none;border-bottom:1px solid rgba(182,106,67,.6);padding:4px 0}
 .foot-bar a:hover{color:var(--copper-2)}
 .foot-bar .fb-mid a{border-bottom:0;letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}
+
+.g-item .g-sub{display:block;margin-top:5px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#9A5636;font-style:normal}
+.discog-head{margin-top:44px;font-family:var(--serif);font-weight:500;font-style:italic;font-size:26px;color:var(--parchment)}
+.discog-head + .link-rows{margin-top:18px}
+.press-grid{margin-top:40px;display:grid;gap:18px}
+.press-card{display:block;width:100%;text-align:left;text-decoration:none;background:rgba(11,32,41,.4);
+  border:1px solid rgba(215,198,163,.3);padding:26px 26px 22px;color:var(--parchment-2);
+  transition:border-color .3s,background .3s,transform .3s;font-family:inherit}
+.press-card:hover{border-color:var(--copper);background:rgba(182,106,67,.12);transform:translateY(-2px)}
+.press-card .pr-kind{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper-2)}
+.press-card .pr-name{display:block;font-family:var(--serif);font-size:30px;line-height:1.15;margin-top:10px;color:var(--parchment)}
+.press-card .pr-desc{display:block;margin-top:10px;font-size:15px;line-height:1.65;color:rgba(232,220,192,.85)}
+.press-card .pr-go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-2)}
+.lightbox.scrollable{justify-content:flex-start;overflow-y:auto}
+.lightbox.scrollable img{max-height:none;margin-top:26px}
 
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,24,31,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 34px}
@@ -313,7 +330,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   .rail{display:none}
   .topbar{display:flex}
   .stage,footer{margin-left:0}
-  .split{grid-template-columns:52% 48%}
+  .split{grid-template-columns:minmax(0,52%) minmax(0,48%)}
   .visual{top:0}
   section{scroll-margin-top:64px}
   .hero{padding-top:120px}
@@ -333,6 +350,13 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   .foot-bar .fb-mid{display:none}
   footer{padding-left:24px;padding-right:24px}
   .lb-prev{left:8px}.lb-next{right:8px}
+  .topbar{padding:12px 14px;gap:12px}
+  .topbar .tb-brand{font-size:15px;letter-spacing:.08em;white-space:nowrap}
+  .menu-btn{padding:8px 12px;letter-spacing:.18em;flex:none}
+  .link-row .lr-name{font-size:20px}
+  .link-row .lr-note{letter-spacing:.14em}
+  .foot-bar{font-size:10px;letter-spacing:.03em}
+  footer{padding-left:18px;padding-right:18px}
   .editor-fab{right:16px;padding:13px 18px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -340,7 +364,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
 </style>
-<script>window.__IMGS=window.__IMGS||{};function __swap(){document.querySelectorAll('img[src^="__IMG_"]').forEach(function(i){var k=i.getAttribute('src').replace('__IMG_','').replace('__','');if(window.__IMGS[k])i.src=window.__IMGS[k];});document.querySelectorAll('[style*="__IMG_"]').forEach(function(e){var s=e.getAttribute('style');var m=s.match(/__IMG_(k\d+)__/g);if(m)m.forEach(function(t){var k=t.replace('__IMG_','').replace('__','');if(window.__IMGS[k])e.setAttribute('style',s.split(t).join(window.__IMGS[k]));});});}new MutationObserver(__swap).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(__swap,400);document.addEventListener('DOMContentLoaded',__swap);</script><script src="d1.js"></script><script src="d2.js"></script></head>
+<script src="d1.js"></script><script src="d2.js"></script><script src="d3.js"></script><script>(function(){function sw(){document.querySelectorAll('img[src^="__IMG_"]').forEach(function(i){var k=i.getAttribute('src').slice(6,-2);if(window.__IMGS&&window.__IMGS[k])i.src=window.__IMGS[k]});document.querySelectorAll('[style*="__IMG_"]').forEach(function(e){var s=e.getAttribute('style');var m=s.match(/__IMG_(k\d+)__/g);if(m)m.forEach(function(t){var k=t.slice(6,-2);if(window.__IMGS&&window.__IMGS[k])s=s.split(t).join(window.__IMGS[k])});e.setAttribute('style',s)})}new MutationObserver(sw).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(sw,400);sw()})();</script></head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
@@ -360,7 +384,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   </nav>
   <div class="rail-foot">
     <div class="rail-album" data-bind="albumTitle">A Kaleidoscope of Madness</div>
-    <div class="rail-year">The new album · 2027</div>
+    <div class="rail-year">The new album · Out now</div>
     <button class="editor-open" type="button" data-editor-open>Content Editor</button>
   </div>
 </header>
@@ -387,15 +411,15 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 <main class="stage">
   <div class="split">
     <!-- anchored artwork -->
-    <div class="visual" aria-label="Album artwork plates">
-      <div class="plate on" data-plate="0"><img src="__IMG_k1__" alt="Surrealist painting of a monumental classical sculpture head rising from still water beneath floating arches and copper geometry" loading="eager" fetchpriority="high"></div>
-      <div class="plate" data-plate="1"><img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring and fragmented archway above a teal sea" loading="eager"></div>
-      <div class="plate" data-plate="2"><img src="__IMG_k0__" alt="Kaleidoscopic mandala painting of classical sculpture fragments, copper rings and jewel forms" loading="eager"></div>
-      <div class="plate" data-plate="3"><img src="__IMG_k3__" alt="Surrealist painting of an impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
+    <div class="visual" aria-label="Album artwork and Harlequins of Light film stills">
+      <div class="plate on" data-plate="0"><img src="__IMG_k7__" alt="Arc Angel cover artwork — a figure crossing a bridge in a surreal petrol and copper landscape" loading="eager" fetchpriority="high"></div>
+      <div class="plate" data-plate="1"><img src="__IMG_k6__" alt="Jeff Cannata at the piano, Harlequins of Light film still graded in petrol, copper and parchment" loading="eager"></div>
+      <div class="plate" data-plate="2"><img src="__IMG_k2__" alt="The band performing amid fire effects, Harlequins of Light film still graded into the album world" loading="eager"></div>
+      <div class="plate" data-plate="3"><img src="__IMG_k4__" alt="Masked judges in ceremonial dress, Harlequins of Light film still graded in petrol and copper" loading="eager"></div>
       <div class="frame-line" aria-hidden="true"></div>
       <div class="plate-cap">
-        <div class="pc-no" id="plateNo">Plate I — The Album Cover</div>
-        <div class="pc-title" id="plateTitle">The Sleeper Above the Water</div>
+        <div class="pc-no" id="plateNo">Arc Angel — Cover Art</div>
+        <div class="pc-title" id="plateTitle">The Bridge</div>
       </div>
       <div class="plate-dots" role="group" aria-label="Choose artwork plate">
         <button type="button" class="on" data-dot="0" aria-label="Plate 1"><i></i></button>
@@ -416,7 +440,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <div class="album-title reveal" data-bind="albumTitle">A Kaleidoscope of Madness</div>
         <p class="lede reveal" data-bind="albumIntro">A surrealist song-cycle of stone, water and refracted light — progressive art-rock composed like a gatefold painting, to be entered slowly and explored in full.</p>
         <div class="cta-row reveal">
-          <a class="btn btn-solid" href="#music" id="listenBtn"><span class="play" aria-hidden="true"></span>Listen Now</a>
+          <a class="btn btn-solid" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener" id="listenBtn"><span class="play" aria-hidden="true"></span>Listen Now</a>
           <a class="btn btn-ghost" href="#music">Explore the Music</a>
         </div>
         <button class="scroll-cue reveal" type="button" data-scrollto="about">
@@ -429,8 +453,8 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <h2 class="reveal">The Artist <em>Behind the Music</em></h2>
         <span class="chip reveal">Placeholder biography — artist copy to be supplied</span>
         <figure class="inline-art reveal">
-          <img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring" loading="eager">
-          <figcaption>Plate II — The Reaching Hand. Original artwork for this release.</figcaption>
+          <img src="__IMG_k6__" alt="Jeff Cannata at the piano, Harlequins of Light film still" loading="eager">
+          <figcaption>Jeff Cannata at the piano — a Harlequins of Light film still, graded into this world.</figcaption>
         </figure>
         <div class="bio reveal" style="margin-top:34px" data-bind="bio">
           <p>This space is reserved for Arc Angel Cannata's own biography — the musical journey, the influences and the philosophy behind the work, in the artist's own words.</p>
@@ -446,89 +470,155 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <section class="sec-dark" id="music" data-plate-target="2">
         <div class="kicker reveal">Music &amp; Videos</div>
         <h2 class="reveal">Sound. Vision. <em>Experience.</em></h2>
-        <p class="lede reveal">The featured album, its films and its listening links — gathered as one room of the exhibition. Streaming and video destinations are added here the moment the artist supplies them.</p>
+        <p class="lede reveal">Eight albums across the Arc Angel and Cannata chapters, two films and the official merch store — every door in this room opens onto the real thing.</p>
 
         <div class="featured reveal" id="featured">
-          <div class="f-art"><img src="__IMG_k0__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"></div>
+          <div class="f-art"><img src="__IMG_k7__" alt="Arc Angel cover artwork — a figure crossing a bridge in a surreal petrol and copper landscape" loading="eager"><div class="f-art-cap">Artwork — Arc Angel cover art</div></div>
           <div class="f-meta">
             <div class="f-title" data-bind="albumTitle">A Kaleidoscope of Madness</div>
-            <div class="f-sub">Featured Album · 2027</div>
+            <div class="f-sub">Featured Album · On Spotify</div>
+          </div>
+          <div style="padding:6px 6px 8px"><a class="btn btn-solid" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>Listen on Spotify</a>
           </div>
         </div>
 
-        <div class="video-frame reveal" id="videoFrame">
-          <img src="__IMG_k3__" alt="Surrealist labyrinth artwork behind the video player" loading="eager">
-          <div class="video-veil" id="videoVeil">
-            <button class="big-play" type="button" id="videoPlay" aria-label="Play featured video"><span></span></button>
-            <p>Featured film</p>
-            <small>YouTube link to be supplied</small>
+        <div class="video-frame reveal" data-video data-yt="6FIAZTxdGOo" data-title="Dopamine — Arc Angel Cannata">
+          <img src="__IMG_k9__" alt="The harlequin guitarist, Harlequins of Light film still behind the Dopamine video player" loading="eager">
+          <div class="video-veil">
+            <button class="big-play" type="button" data-play aria-label="Play the Dopamine video"><span></span></button>
+            <p>Dopamine</p>
+            <small>Official video · YouTube</small>
           </div>
         </div>
 
+        <div class="video-frame reveal" data-video data-yt="CSIMuUyATos" data-title="UFO's and Caviar — Arc Angel Cannata">
+          <img src="__IMG_k5__" alt="The white guitar composition, Harlequins of Light film still behind the UFO's and Caviar video player" loading="eager">
+          <div class="video-veil">
+            <button class="big-play" type="button" data-play aria-label="Play the UFO's and Caviar video"><span></span></button>
+            <p>UFO&rsquo;s and Caviar</p>
+            <small>Official video · YouTube</small>
+          </div>
+        </div>
+
+        <h3 class="discog-head reveal">The Discography</h3>
         <div class="link-rows reveal">
-          <button class="link-row" type="button" data-linkrow="youtube">
-            <span class="lr-name">Watch on YouTube</span><span class="lr-note" data-note="youtube">Link to be supplied</span><span class="lr-arrow">→</span>
-          </button>
-          <button class="link-row" type="button" data-linkrow="stream">
-            <span class="lr-name">Listen / Stream</span><span class="lr-note" data-note="stream">Link to be supplied</span><span class="lr-arrow">→</span>
-          </button>
-          <button class="link-row" type="button" data-linkrow="album">
-            <span class="lr-name">Album Page</span><span class="lr-note">Link to be supplied</span><span class="lr-arrow">→</span>
-          </button>
+          <a class="link-row" href="https://open.spotify.com/album/1J8lRkEGtKNVijr5j2hJtI" target="_blank" rel="noopener">
+            <span class="lr-name">Arc Angel</span><span class="lr-note">Arc Angel · 1983 · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">
+            <span class="lr-name">A Kaleidoscope of Madness</span><span class="lr-note">Arc Angel Cannata · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/2Fc0ji8cFJLgwDhAktIjGW" target="_blank" rel="noopener">
+            <span class="lr-name">Tamorok</span><span class="lr-note">Arc Angel Cannata · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/4AU7J01Oq2Yplsj18pQe4a" target="_blank" rel="noopener">
+            <span class="lr-name">Mysterium Magnum</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/4AZPFQVXHeq8tMKvw3Cmts" target="_blank" rel="noopener">
+            <span class="lr-name">Images of Forever</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/5ZP9ND7jthAOdskY15MW9F" target="_blank" rel="noopener">
+            <span class="lr-name">My Back Pages</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/5yDjgn06arUKLrRhcRvi3w" target="_blank" rel="noopener">
+            <span class="lr-name">Harlequins of Light</span><span class="lr-note">Arc Angel · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
+          <a class="link-row" href="https://open.spotify.com/album/6uYnbETc8eTENMHnJb2pvp" target="_blank" rel="noopener">
+            <span class="lr-name">Watching The World</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
+          </a>
         </div>
 
-        <div class="tracks reveal">
-          <h3>Track listing — to be confirmed</h3>
-          <div class="track"><span class="t-no">i.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
-          <div class="track"><span class="t-no">ii.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
-          <div class="track"><span class="t-no">iii.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
-          <div class="track"><span class="t-no">iv.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
+        <h3 class="discog-head reveal">Merchandise</h3>
+        <div class="link-rows reveal">
+          <a class="link-row" href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">
+            <span class="lr-name">Official Merch Store</span><span class="lr-note">Deko Entertainment ↗</span><span class="lr-arrow">↗</span>
+          </a>
         </div>
       </section>
 
       <section class="sec-light" id="gallery" data-plate-target="3">
         <div class="kicker reveal">Gallery</div>
         <h2 class="reveal">Beyond the <em>Ordinary</em></h2>
-        <p class="lede reveal">Album artwork and original surrealist plates created for this release. Select any plate to view it at full scale.</p>
+        <p class="lede reveal">Stills from Jeff Cannata&rsquo;s <em>Harlequins of Light</em> film shoot with the band — the other humans of the Cannata / Arc Angel chapters — colour-graded into the Midnight Petrol, Oxidised Copper and Aged Parchment of this exhibition, with the Arc Angel cover art and the <em>Monks</em> artwork among them. Select any plate to view it larger.</p>
         <div class="gallery-grid reveal" id="galleryGrid">
-          <figure class="g-item g-tall" tabindex="0" role="button" aria-label="View plate: The Sleeper Above the Water">
-            <div class="g-frame"><img src="__IMG_k1__" alt="Monumental classical sculpture head above still water with floating arches" loading="eager"></div>
-            <figcaption><span class="g-title" data-caption="0">The Sleeper Above the Water</span><span class="g-no">Plate I</span></figcaption>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The Band, in Firelight">
+            <div class="g-frame"><img src="__IMG_k2__" alt="The band performing amid fire effects, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title" data-caption="0">The Band, in Firelight</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate I</span></figcaption>
           </figure>
-          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: Kaleidoscope Mandala">
-            <div class="g-frame"><img src="__IMG_k0__" alt="Kaleidoscopic mandala of sculpture fragments and copper rings" loading="eager"></div>
-            <figcaption><span class="g-title" data-caption="1">Kaleidoscope Mandala</span><span class="g-no">Plate II</span></figcaption>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The Harlequin Guitarist">
+            <div class="g-frame"><img src="__IMG_k9__" alt="A guitarist in harlequin dress, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title" data-caption="1">The Harlequin Guitarist</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate II</span></figcaption>
           </figure>
-          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: The Reaching Hand">
-            <div class="g-frame"><img src="__IMG_k2__" alt="Marble hand reaching toward a copper ring above the sea" loading="eager"></div>
-            <figcaption><span class="g-title" data-caption="2">The Reaching Hand</span><span class="g-no">Plate III</span></figcaption>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: Three Silhouettes">
+            <div class="g-frame"><img src="__IMG_k0__" alt="Three band silhouettes against the light, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title" data-caption="2">Three Silhouettes</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate III</span></figcaption>
           </figure>
-          <figure class="g-item g-wide" tabindex="0" role="button" aria-label="View plate: Labyrinth of the Eclipse">
-            <div class="g-frame"><img src="__IMG_k3__" alt="Impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
-            <figcaption><span class="g-title" data-caption="3">Labyrinth of the Eclipse</span><span class="g-no">Plate IV</span></figcaption>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: Jeff, Singing">
+            <div class="g-frame"><img src="__IMG_k1__" alt="Jeff Cannata singing, monochrome still graded in parchment and petrol, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title" data-caption="3">Jeff, Singing</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate IV</span></figcaption>
           </figure>
-          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: Detail — The Suspended Arches">
-            <div class="g-frame"><img src="__IMG_k1__" alt="Detail of suspended classical arches and kaleidoscopic fragments" loading="eager" style="object-position:82% 8%;transform:scale(1.6)"></div>
-            <figcaption><span class="g-title">Detail — The Suspended Arches</span><span class="g-no">Study</span></figcaption>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The Judges">
+            <div class="g-frame"><img src="__IMG_k4__" alt="Masked judges in ceremonial dress, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">The Judges</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate V</span></figcaption>
           </figure>
-          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: Detail — The Watching Eye">
-            <div class="g-frame"><img src="__IMG_k0__" alt="Detail of the central eye within copper rings" loading="eager" style="object-position:50% 50%;transform:scale(1.9)"></div>
-            <figcaption><span class="g-title">Detail — The Watching Eye</span><span class="g-no">Study</span></figcaption>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The White Guitar">
+            <div class="g-frame"><img src="__IMG_k5__" alt="Composite portrait with a white guitar, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">The White Guitar</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate VI</span></figcaption>
+          </figure>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The Band, Wide">
+            <div class="g-frame"><img src="__IMG_k10__" alt="The full band in a wide shot, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">The Band, Wide</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate VII</span></figcaption>
+          </figure>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The Bassist">
+            <div class="g-frame"><img src="__IMG_k11__" alt="The bassist performing, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">The Bassist</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate VIII</span></figcaption>
+          </figure>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: The Judges, in Fire">
+            <div class="g-frame"><img src="__IMG_k12__" alt="The masked judges amid fire effects, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">The Judges, in Fire</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate IX</span></figcaption>
+          </figure>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: Arc Angel — Cover Art">
+            <div class="g-frame"><img src="__IMG_k7__" alt="Arc Angel cover artwork, a figure crossing a bridge, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">Arc Angel — Cover Art</span><span class="g-sub">Artwork</span></span><span class="g-no">Plate X</span></figcaption>
+          </figure>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: Monks">
+            <div class="g-frame"><img src="__IMG_k8__" alt="Monks artwork in petrol, copper and parchment, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">Monks</span><span class="g-sub">Artwork</span></span><span class="g-no">Plate XI</span></figcaption>
+          </figure>
+          <figure class="g-item" tabindex="0" role="button" aria-label="View plate: Jeff at the Piano">
+            <div class="g-frame"><img src="__IMG_k6__" alt="Jeff Cannata at the piano, graded into the petrol, copper and parchment world of the site" loading="eager"></div>
+            <figcaption><span><span class="g-title">Jeff at the Piano</span><span class="g-sub">Harlequins of Light · Film still</span></span><span class="g-no">Plate XII</span></figcaption>
           </figure>
         </div>
-        <p class="caption reveal" style="margin-top:30px;color:#5A4A38">Further plates are added through the Content Editor as the artist releases them.</p>
+        <p class="caption reveal" style="margin-top:30px;color:#5A4A38">Every still is Jeff&rsquo;s own, graded to sit inside this world — further plates can be added through the Content Editor.</p>
       </section>
 
       <section class="sec-dark" id="reviews" data-plate-target="2">
         <div class="kicker reveal">Reviews</div>
         <h2 class="reveal">Words That <em>Resonate</em></h2>
-        <div class="review-stage reveal" id="reviewPlaceholder">
-          <div class="big-quote" aria-hidden="true">&ldquo;</div>
-          <p class="review-text">Press and audience reviews will be exhibited here, exactly as published.</p>
-          <div class="review-src">Awaiting supplied reviews</div>
-          <span class="chip">No quotations are invented for this page</span>
-        </div>
+        <p class="lede reveal">The press has begun to answer <em>A Kaleidoscope of Madness</em>. Read each review exactly as published — nothing here is paraphrased or invented.</p>
         <div class="review-list" id="reviewList" hidden></div>
+        <div class="press-grid reveal">
+          <a class="press-card" href="https://www-melodicrock-it.translate.goog/2026/11/arc-angel-cannata-a-kaleidoscope-of-madness-recensione/?_x_tr_sl=auto&amp;_x_tr_tl=en&amp;_x_tr_hl=en&amp;_x_tr_pto=wapp" target="_blank" rel="noopener">
+            <span class="pr-kind">Press Review</span>
+            <span class="pr-name">Melodicrock</span>
+            <span class="pr-desc">Review of <em>A Kaleidoscope of Madness</em>, November 2026.</span>
+            <span class="pr-go">Read the review <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="press-card" href="http://www.tvrocklive.com/2026/11/17/arc-angel-cannata-a-kaleidoscope-of-madness/" target="_blank" rel="noopener">
+            <span class="pr-kind">Press Review</span>
+            <span class="pr-name">TvRock Live</span>
+            <span class="pr-desc">Review of <em>A Kaleidoscope of Madness</em>, 17 November 2026.</span>
+            <span class="pr-go">Read the review <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="press-card" type="button" id="metalIntegralCard">
+            <span class="pr-kind">Press Review · Magazine</span>
+            <span class="pr-name">Metal Integral</span>
+            <span class="pr-desc">The magazine review page, supplied by the artist — open it here to read in full.</span>
+            <span class="pr-go">View the review page <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <span class="chip reveal">Reviews linked exactly as published</span>
       </section>
 
       <section class="sec-light" id="contact" data-plate-target="0">
@@ -581,10 +671,10 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <div class="foot-brand">Arc Angel <em>Cannata</em></div>
       <div class="foot-tag" data-bind="albumTitle">A Kaleidoscope of Madness</div>
     </div>
-    <div class="socials" aria-label="Social links (to be supplied)">
-      <button type="button" data-social="YouTube">YouTube · TBC</button>
-      <button type="button" data-social="Instagram">Instagram · TBC</button>
-      <button type="button" data-social="Facebook">Facebook · TBC</button>
+    <div class="socials" aria-label="Listen, watch and shop">
+      <a href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://youtu.be/6FIAZTxdGOo" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">Merch</a>
       <button type="button" data-editor-open>Content Editor</button>
     </div>
   </div>
@@ -599,7 +689,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
   <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close viewer">×</button>
   <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous plate">‹</button>
-  <img id="lbImg" src="__IMG_k1__" alt="">
+  <img id="lbImg" src="__IMG_k7__" alt="">
   <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next plate">›</button>
   <div class="lb-cap"><div class="lb-title" id="lbTitle"></div><div class="lb-no" id="lbNo"></div></div>
 </div>
@@ -635,18 +725,18 @@ Until that text is supplied, this placeholder holds the composition of the page:
     <div class="ed-group">
       <h4>Music &amp; Video Links</h4>
       <div class="ed-field"><label for="edYoutube">YouTube video URL</label>
-        <input id="edYoutube" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>
-      <p class="ed-hint">Paste a YouTube link and the featured player embeds it immediately.</p>
+        <input id="edYoutube" type="url" value="https://youtu.be/6FIAZTxdGOo"></div>
+      <p class="ed-hint">This is the first film in Music &amp; Videos (Dopamine). Paste another YouTube link and that player embeds it immediately.</p>
       <div class="ed-field"><label for="edStream">Streaming / listen URL</label>
-        <input id="edStream" type="url" placeholder="https://…"></div>
-      <p class="ed-hint">This becomes the destination of “Listen Now” and the Listen / Stream row.</p>
+        <input id="edStream" type="url" value="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P"></div>
+      <p class="ed-hint">This is the destination of “Listen Now” — currently the album on Spotify.</p>
     </div>
     <div class="ed-group">
       <h4>Gallery Captions</h4>
-      <div class="ed-field"><label for="edCap0">Plate I caption</label><input id="edCap0" type="text" value="The Sleeper Above the Water"></div>
-      <div class="ed-field"><label for="edCap1">Plate II caption</label><input id="edCap1" type="text" value="Kaleidoscope Mandala"></div>
-      <div class="ed-field"><label for="edCap2">Plate III caption</label><input id="edCap2" type="text" value="The Reaching Hand"></div>
-      <div class="ed-field"><label for="edCap3">Plate IV caption</label><input id="edCap3" type="text" value="Labyrinth of the Eclipse"></div>
+      <div class="ed-field"><label for="edCap0">Plate I caption</label><input id="edCap0" type="text" value="The Band, in Firelight"></div>
+      <div class="ed-field"><label for="edCap1">Plate II caption</label><input id="edCap1" type="text" value="The Harlequin Guitarist"></div>
+      <div class="ed-field"><label for="edCap2">Plate III caption</label><input id="edCap2" type="text" value="Three Silhouettes"></div>
+      <div class="ed-field"><label for="edCap3">Plate IV caption</label><input id="edCap3" type="text" value="Jeff, Singing"></div>
     </div>
     <div class="ed-group">
       <h4>Reviews</h4>
@@ -654,7 +744,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
         <textarea id="edReview" placeholder="Paste a genuine published quotation…"></textarea></div>
       <div class="ed-field"><label for="edReviewSrc">Source / publication</label>
         <input id="edReviewSrc" type="text" placeholder="Publication or reviewer name"></div>
-      <p class="ed-hint">Adding a quotation replaces the awaiting-reviews placeholder in the Reviews room.</p>
+      <p class="ed-hint">Adding a genuine quotation exhibits it above the press cards in the Reviews room.</p>
     </div>
     <div class="ed-group">
       <h4>Contact</h4>
@@ -697,10 +787,10 @@ Until that text is supplied, this placeholder holds the composition of the page:
   /* anchored artwork plates */
   var plates = $$(".visual .plate"), dots = $$("[data-dot]");
   var plateMeta = [
-    ["Plate I — The Album Cover","The Sleeper Above the Water"],
-    ["Plate II — Inner Sleeve","The Reaching Hand"],
-    ["Plate III — The Kaleidoscope","Kaleidoscope Mandala"],
-    ["Plate IV — Gatefold Panorama","Labyrinth of the Eclipse"]
+    ["Arc Angel — Cover Art","The Bridge"],
+    ["Harlequins of Light — Film Still","Jeff Cannata at the Piano"],
+    ["Harlequins of Light — Film Still","The Band, in Firelight"],
+    ["Harlequins of Light — Film Still","The Judges"]
   ];
   var currentPlate = 0, plateLockUntil = 0;
   function setPlate(i){
@@ -758,7 +848,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
   });
 
   /* ---------- link state (editor-driven) ---------- */
-  var links = { youtube:"", stream:"" };
+  var links = { youtube:"https://youtu.be/6FIAZTxdGOo", stream:"https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" };
   function youtubeId(url){
     var m = String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
     return m ? m[1] : "";
@@ -766,43 +856,31 @@ Until that text is supplied, this placeholder holds the composition of the page:
   function validUrl(u){ return /^https?:\/\/[^\s]+\.[^\s]+/.test(String(u||"").trim()); }
 
   function refreshLinks(){
-    $$("[data-note]").forEach(function(n){
-      var k = n.getAttribute("data-note");
-      n.textContent = links[k] ? "Open ↗" : "Link to be supplied";
-    });
     var listen = $("#listenBtn");
     if(links.stream){ listen.href = links.stream; listen.target = "_blank"; listen.rel = "noopener"; }
     else { listen.href = "#music"; listen.removeAttribute("target"); }
-    /* video */
-    var frame = $("#videoFrame"), veil = $("#videoVeil"), id = youtubeId(links.youtube);
-    var old = frame.querySelector("iframe"); if(old) old.remove();
-    if(id){
-      veil.style.display = "none";
+    /* first film follows the editor's YouTube field */
+    var first = document.querySelector("[data-video]");
+    if(first){
+      var id = youtubeId(links.youtube);
+      if(id) first.setAttribute("data-yt", id);
+      var old = first.querySelector("iframe"); if(old) old.remove();
+      var veil = first.querySelector(".video-veil"); if(veil) veil.style.display = "";
+    }
+  }
+  $$("[data-video]").forEach(function(frame){
+    var btn = frame.querySelector("[data-play]");
+    if(!btn) return;
+    btn.addEventListener("click", function(){
+      var id = frame.getAttribute("data-yt");
+      if(!id) return;
+      var veil = frame.querySelector(".video-veil"); if(veil) veil.style.display = "none";
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
-      f.title = "Featured video — Arc Angel Cannata";
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&autoplay=1";
+      f.title = frame.getAttribute("data-title") || "Arc Angel Cannata — video";
       f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
       f.allowFullscreen = true;
       frame.appendChild(f);
-    } else {
-      veil.style.display = "";
-    }
-  }
-  $$("[data-linkrow]").forEach(function(row){
-    row.addEventListener("click", function(){
-      var k = row.getAttribute("data-linkrow");
-      if(k === "youtube" && links.youtube){ window.open(links.youtube, "_blank", "noopener"); return; }
-      if(k === "stream" && links.stream){ window.open(links.stream, "_blank", "noopener"); return; }
-      showToast("This destination is <em>to be supplied</em> by the artist — add it in the Content Editor and it goes live here instantly.");
-    });
-  });
-  $("#videoPlay").addEventListener("click", function(){
-    if(links.youtube && youtubeId(links.youtube)) return; /* iframe replaces veil */
-    showToast("The featured film is <em>to be supplied</em> — paste a YouTube link in the Content Editor to embed it here.");
-  });
-  $$("[data-social]").forEach(function(b){
-    b.addEventListener("click", function(){
-      showToast("The " + b.getAttribute("data-social") + " profile link is <em>to be supplied</em> and will be connected at launch.");
     });
   });
 
@@ -817,6 +895,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
     lbImg.src = img.getAttribute("src"); lbImg.alt = img.alt;
     $("#lbTitle").textContent = title;
     $("#lbNo").textContent = no + " · " + (lbIndex+1) + " of " + gItems.length;
+    lb.classList.remove("scrollable");
     lb.classList.add("open"); document.body.style.overflow = "hidden";
     $("#lbClose").focus();
   }
@@ -824,6 +903,15 @@ Until that text is supplied, this placeholder holds the composition of the page:
   gItems.forEach(function(item,i){
     item.addEventListener("click", function(){ openLb(i); });
     item.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLb(i); } });
+  });
+  var miCard = $("#metalIntegralCard");
+  if(miCard) miCard.addEventListener("click", function(){
+    lbImg.src = "__IMG_k3__";
+    lbImg.alt = "Metal Integral Magazine review page for A Kaleidoscope of Madness";
+    $("#lbTitle").textContent = "Metal Integral Magazine";
+    $("#lbNo").textContent = "Press review · supplied by the artist";
+    lb.classList.add("scrollable","open"); document.body.style.overflow = "hidden";
+    $("#lbClose").focus();
   });
   $("#lbClose").addEventListener("click", closeLb);
   $("#lbPrev").addEventListener("click", function(){ openLb(lbIndex-1); });
@@ -907,22 +995,20 @@ Until that text is supplied, this placeholder holds the composition of the page:
     bindText("edCap"+i, function(v){
       var cap = document.querySelector('[data-caption="'+i+'"]');
       if(cap) cap.textContent = v;
-      plateMeta[i][1] = v;
-      if(currentPlate===i) $("#plateTitle").textContent = v;
     });
   });
   function applyReview(){
     var q = $("#edReview").value.trim(), src = $("#edReviewSrc").value.trim();
-    var list = $("#reviewList"), ph = $("#reviewPlaceholder");
+    var list = $("#reviewList");
     if(q){
-      list.hidden = false; ph.style.display = "none";
+      list.hidden = false;
       list.innerHTML = "";
       var bq = document.createElement("blockquote");
       var p = document.createElement("p"); p.textContent = "“" + q + "”";
       var cite = document.createElement("cite"); cite.textContent = src || "Source to be confirmed";
       bq.appendChild(p); bq.appendChild(cite); list.appendChild(bq);
     } else {
-      list.hidden = true; ph.style.display = "";
+      list.hidden = true;
     }
   }
   $("#edReview").addEventListener("input", applyReview);
