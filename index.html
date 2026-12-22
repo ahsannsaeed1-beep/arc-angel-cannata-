@@ -248,6 +248,13 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 .rail-deko a{color:var(--copper-2);text-decoration:none}
 .spotify-embed{margin-top:16px;border:1px solid rgba(215,198,163,.3);background:#121212}
 .spotify-embed iframe{display:block;width:100%;height:352px;border:0}
+.continue-row{margin-top:18px;padding:16px 6px 6px;border-top:1px solid rgba(215,198,163,.25)}
+.continue-row .cr-label{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper-2)}
+.continue-row .cr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.continue-row .cr-links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;min-height:44px;padding:11px 18px;
+  border:1px solid rgba(215,198,163,.45);color:var(--parchment-2);font-size:11px;letter-spacing:.22em;text-transform:uppercase;transition:background .3s,border-color .3s}
+.continue-row .cr-links a:hover{background:rgba(182,106,67,.22);border-color:var(--copper)}
+.ed-saved{font-family:var(--serif);font-style:italic;font-size:15px;color:#9A5636}
 .play-here{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:16.5px;color:rgba(232,220,192,.85)}
 .facet dd a{color:#9A5636;text-decoration:none;border-bottom:1px solid rgba(154,86,54,.5)}
 .foot-deko{margin-top:12px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(215,198,163,.72)}
@@ -382,7 +389,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
     <div class="rail-album" data-bind="albumTitle">A Kaleidoscope of Madness</div>
     <div class="rail-year">The new album · Out now</div>
     <div class="rail-deko">Distributed by<br><a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></div>
-    <button class="editor-open" type="button" data-editor-open>Content Editor</button>
+    <button class="editor-open" type="button" data-editor-open>Preview Editor</button>
   </div>
 </header>
 
@@ -400,7 +407,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   <a href="#music"><span class="no">iii.</span>Music &amp; Videos</a>
   <a href="#reviews"><span class="no">iv.</span>Reviews</a>
   <a href="#contact"><span class="no">v.</span>Contact</a>
-  <button class="editor-open" type="button" data-editor-open style="margin-top:28px">Content Editor</button>
+  <button class="editor-open" type="button" data-editor-open style="margin-top:28px">Preview Editor</button>
   <p class="mm-note" data-bind="albumTitle">A Kaleidoscope of Madness</p>
 </div>
 
@@ -408,10 +415,10 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   <div class="split">
     <!-- anchored artwork -->
     <div class="visual" aria-label="Original surreal artwork for A Kaleidoscope of Madness">
-      <div class="plate on" data-plate="0"><img src="__IMG_k4__" alt="Surrealist painting of a monumental classical sculpture head rising from still water beneath floating arches and copper geometry" loading="eager" fetchpriority="high"></div>
-      <div class="plate" data-plate="1"><img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring and fragmented archway above a teal sea" loading="eager"></div>
-      <div class="plate" data-plate="2"><img src="__IMG_k5__" alt="Kaleidoscopic mandala painting of classical sculpture fragments, copper rings and jewel forms" loading="eager"></div>
-      <div class="plate" data-plate="3"><img src="__IMG_k1__" alt="Surrealist painting of an impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
+      <div class="plate on" data-plate="0"><img id="plateImg0" src="__IMG_k4__" alt="Surrealist painting of a monumental classical sculpture head rising from still water beneath floating arches and copper geometry" loading="eager" fetchpriority="high"></div>
+      <div class="plate" data-plate="1"><img id="plateImg1" src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring and fragmented archway above a teal sea" loading="eager"></div>
+      <div class="plate" data-plate="2"><img id="plateImg2" src="__IMG_k5__" alt="Kaleidoscopic mandala painting of classical sculpture fragments, copper rings and jewel forms" loading="eager"></div>
+      <div class="plate" data-plate="3"><img id="plateImg3" src="__IMG_k1__" alt="Surrealist painting of an impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
       <div class="frame-line" aria-hidden="true"></div>
       <div class="plate-cap">
         <div class="pc-no" id="plateNo">Plate I — The Album Cover</div>
@@ -461,7 +468,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           <div class="facet"><dt>Musical Journey</dt><dd>To be supplied by the artist</dd></div>
           <div class="facet"><dt>Influences</dt><dd>To be supplied by the artist</dd></div>
           <div class="facet"><dt>Philosophy</dt><dd>To be supplied by the artist</dd></div>
-          <div class="facet"><dt>Distribution</dt><dd><a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></dd></div>
+          <div class="facet"><dt>Distribution Partner</dt><dd><a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></dd></div>
         </dl>
       </section>
 
@@ -471,15 +478,23 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <p class="lede reveal">The new release first: play <em>A Kaleidoscope of Madness</em> and watch both official videos without leaving this page — then explore the full catalogue on Spotify.</p>
 
         <div class="featured reveal" id="featured">
-          <div class="f-art"><img src="__IMG_k5__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"><div class="f-art-cap">Plate III — Kaleidoscope Mandala</div></div>
+          <div class="f-art"><img id="featuredArt" src="__IMG_k5__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"><div class="f-art-cap">Plate III — Kaleidoscope Mandala</div></div>
           <div class="f-meta">
             <div class="f-title" data-bind="albumTitle">A Kaleidoscope of Madness</div>
             <div class="f-sub">The New Album · Distributed by DEKO Entertainment</div>
           </div>
           <div class="spotify-embed">
-            <iframe title="Spotify player — A Kaleidoscope of Madness by Arc Angel Cannata" src="https://open.spotify.com/embed/album/1zaLuDM0JoQicibRMYNt8P?utm_source=generator&amp;theme=0" loading="eager" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            <iframe id="spotifyFrame" title="Spotify player — A Kaleidoscope of Madness by Arc Angel Cannata" src="https://open.spotify.com/embed/album/1zaLuDM0JoQicibRMYNt8P?utm_source=generator&amp;theme=0" loading="eager" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p class="play-here">Press play — the album plays right here on this page.</p>
+          <p class="play-here">Press play — the album plays right here on this page, so there is nowhere to come back from.</p>
+          <div class="continue-row">
+            <span class="cr-label">Finished listening? Keep exploring</span>
+            <div class="cr-links">
+              <a href="#videos">Watch the videos ↓</a>
+              <a href="#discography">Browse the discography ↓</a>
+              <a href="#reviews">Read the reviews ↓</a>
+            </div>
+          </div>
           <div style="padding:14px 6px 8px;display:flex;flex-wrap:wrap;gap:12px">
             <a class="btn btn-ghost" id="spotifyOpen" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">Open in Spotify ↗</a>
             <a class="btn btn-ghost" href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">Merch at DEKO ↗</a>
@@ -487,8 +502,8 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         </div>
 
         <h3 class="discog-head reveal" id="videos" style="scroll-margin-top:80px">The Official Videos</h3>
-        <div class="video-frame reveal" data-video data-yt="CSIMuUyATos" data-title="Dopamine — Arc Angel Cannata (Official Music Video)">
-          <img src="__IMG_k0__" alt="Dopamine official video thumbnail — a gilded frame and a rope bridge into the clouds" loading="eager">
+        <div class="video-frame reveal" id="videoDopamine" data-video data-yt="CSIMuUyATos" data-title="Dopamine — Arc Angel Cannata (Official Music Video)">
+          <img id="thumbDopamine" src="__IMG_k0__" alt="Dopamine official video thumbnail — a gilded frame and a rope bridge into the clouds" loading="eager">
           <div class="video-veil">
             <button class="big-play" type="button" data-play aria-label="Play the Dopamine video here"><span></span></button>
             <p>Dopamine</p>
@@ -496,8 +511,8 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           </div>
         </div>
 
-        <div class="video-frame reveal" data-video data-yt="6FIAZTxdGOo" data-title="UFOs and Caviar — Arc Angel Cannata (Official Music Video)">
-          <img src="__IMG_k6__" alt="UFOs and Caviar official video thumbnail — The Truth Is Here" loading="eager">
+        <div class="video-frame reveal" id="videoUfos" data-video data-yt="6FIAZTxdGOo" data-title="UFOs and Caviar — Arc Angel Cannata (Official Music Video)">
+          <img id="thumbUfos" src="__IMG_k6__" alt="UFOs and Caviar official video thumbnail — The Truth Is Here" loading="eager">
           <div class="video-veil">
             <button class="big-play" type="button" data-play aria-label="Play the UFOs and Caviar video here"><span></span></button>
             <p>UFOs and Caviar</p>
@@ -505,7 +520,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           </div>
         </div>
 
-        <h3 class="discog-head reveal">The Discography</h3>
+        <h3 class="discog-head reveal" id="discography" style="scroll-margin-top:80px">The Discography</h3>
         <div class="link-rows reveal">
           <a class="link-row" href="https://open.spotify.com/album/1J8lRkEGtKNVijr5j2hJtI" target="_blank" rel="noopener">
             <span class="lr-name">Arc Angel</span><span class="lr-note">Arc Angel · 1983 · Spotify</span><span class="lr-arrow">↗</span>
@@ -628,7 +643,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <a href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">Spotify</a>
       <a href="https://www.youtube.com/@jeffcannataarcangel" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">Merch</a>
-      <button type="button" data-editor-open>Content Editor</button>
+      <button type="button" data-editor-open>Preview Editor</button>
     </div>
   </div>
   <div class="foot-bar">
@@ -641,7 +656,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
   <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close viewer">×</button>
-  <img id="lbImg" src="__IMG_k3__" alt="">
+  <img id="lbImg" src="__IMG_k3__" alt="" loading="eager">
   <div class="lb-cap"><div class="lb-title" id="lbTitle"></div><div class="lb-no" id="lbNo"></div></div>
 </div>
 
@@ -649,12 +664,12 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 
 <div class="scrim" id="scrim"></div>
 
-<!-- content editor -->
-<aside class="editor" id="editor" role="dialog" aria-modal="true" aria-label="Content editor">
+<!-- preview content editor -->
+<aside class="editor" id="editor" role="dialog" aria-modal="true" aria-label="Preview content editor">
   <div class="editor-head">
     <div>
-      <h3>Content <em>Editor</em></h3>
-      <p>Editor concept — every edit updates this page live, in-session. The full persistent CMS is connected at launch.</p>
+      <h3>Preview <em>Editor</em></h3>
+      <p><strong>Preview only.</strong> Edits update this page and save in <strong>this browser only</strong> — they survive a refresh here, but other visitors will not see them. The full CMS, with persistent changes for every visitor, is connected at launch.</p>
     </div>
     <button class="editor-close" type="button" id="editorClose">Close</button>
   </div>
@@ -665,6 +680,9 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <input id="edAlbumTitle" type="text" value="A Kaleidoscope of Madness"></div>
       <div class="ed-field"><label for="edAlbumIntro">Album introduction</label>
         <textarea id="edAlbumIntro">A surrealist song-cycle of stone, water and refracted light — progressive art-rock composed like a gatefold painting, to be entered slowly and explored in full.</textarea></div>
+      <div class="ed-field"><label for="edAlbumArt">Album artwork image URL</label>
+        <input id="edAlbumArt" type="url" value="__IMG_k5__"></div>
+      <p class="ed-hint">Paste an image link to preview different album artwork in the Music section.</p>
     </div>
     <div class="ed-group">
       <h4>Biography</h4>
@@ -674,20 +692,33 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 Until that text is supplied, this placeholder holds the composition of the page: an editorial portrait in prose, set beside the artwork it describes. Nothing here is presented as fact.</textarea></div>
     </div>
     <div class="ed-group">
-      <h4>Music &amp; Video Links</h4>
-      <div class="ed-field"><label for="edYoutube">YouTube video URL</label>
+      <h4>Videos — YouTube</h4>
+      <div class="ed-field"><label for="edYoutube">Video 1 · Dopamine — YouTube URL</label>
         <input id="edYoutube" type="url" value="https://youtu.be/CSIMuUyATos"></div>
-      <p class="ed-hint">This is the first film in Music &amp; Videos (Dopamine). Paste another YouTube link and that player embeds it immediately.</p>
-      <div class="ed-field"><label for="edStream">Streaming / listen URL</label>
-        <input id="edStream" type="url" value="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P"></div>
-      <p class="ed-hint">This is the destination of “Open in Spotify” — the album also plays in the embedded player on the page.</p>
+      <div class="ed-field"><label for="edThumb1">Video 1 · Dopamine — thumbnail image URL</label>
+        <input id="edThumb1" type="url" value="__IMG_k0__"></div>
+      <div class="ed-field"><label for="edYoutube2">Video 2 · UFOs and Caviar — YouTube URL</label>
+        <input id="edYoutube2" type="url" value="https://youtu.be/6FIAZTxdGOo"></div>
+      <div class="ed-field"><label for="edThumb2">Video 2 · UFOs and Caviar — thumbnail image URL</label>
+        <input id="edThumb2" type="url" value="__IMG_k6__"></div>
+      <p class="ed-hint">Each thumbnail sits over its own video and both play embedded on this page. When the artist's final thumbnails arrive, paste their image links here to preview them in place.</p>
     </div>
     <div class="ed-group">
-      <h4>Artwork Plate Titles</h4>
+      <h4>Spotify</h4>
+      <div class="ed-field"><label for="edStream">Featured album — Spotify URL</label>
+        <input id="edStream" type="url" value="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P"></div>
+      <p class="ed-hint">This drives both the embedded player on the page and the “Open in Spotify” button, so listening never requires leaving the site.</p>
+    </div>
+    <div class="ed-group">
+      <h4>Artwork Plates</h4>
       <div class="ed-field"><label for="edCap0">Plate I title</label><input id="edCap0" type="text" value="The Sleeper Above the Water"></div>
+      <div class="ed-field"><label for="edArt0">Plate I image URL</label><input id="edArt0" type="url" value="__IMG_k4__"></div>
       <div class="ed-field"><label for="edCap1">Plate II title</label><input id="edCap1" type="text" value="The Reaching Hand"></div>
+      <div class="ed-field"><label for="edArt1">Plate II image URL</label><input id="edArt1" type="url" value="__IMG_k2__"></div>
       <div class="ed-field"><label for="edCap2">Plate III title</label><input id="edCap2" type="text" value="Kaleidoscope Mandala"></div>
+      <div class="ed-field"><label for="edArt2">Plate III image URL</label><input id="edArt2" type="url" value="__IMG_k5__"></div>
       <div class="ed-field"><label for="edCap3">Plate IV title</label><input id="edCap3" type="text" value="Labyrinth of the Eclipse"></div>
+      <div class="ed-field"><label for="edArt3">Plate IV image URL</label><input id="edArt3" type="url" value="__IMG_k1__"></div>
     </div>
     <div class="ed-group">
       <h4>Reviews</h4>
@@ -695,7 +726,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
         <textarea id="edReview" placeholder="Paste a genuine published quotation…"></textarea></div>
       <div class="ed-field"><label for="edReviewSrc">Source / publication</label>
         <input id="edReviewSrc" type="text" placeholder="Publication or reviewer name"></div>
-      <p class="ed-hint">Adding a genuine quotation exhibits it above the press cards in the Reviews room.</p>
+      <p class="ed-hint">Adding a genuine quotation exhibits it above the press cards in the Reviews section.</p>
     </div>
     <div class="ed-group">
       <h4>Contact</h4>
@@ -704,8 +735,8 @@ Until that text is supplied, this placeholder holds the composition of the page:
     </div>
   </div>
   <div class="editor-foot">
-    <button class="ed-reset" type="button" id="editorReset">Reset demo</button>
-    <span class="ed-live">Edits apply live →</span>
+    <button class="ed-reset" type="button" id="editorReset">Reset preview</button>
+    <span class="ed-saved" id="edSaved" role="status" aria-live="polite">Saves in this browser only</span>
   </div>
 </aside>
 
@@ -799,24 +830,37 @@ Until that text is supplied, this placeholder holds the composition of the page:
   });
 
   /* ---------- link state (editor-driven) ---------- */
-  var links = { youtube:"https://youtu.be/CSIMuUyATos", stream:"https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" };
+  var links = { youtube:"https://youtu.be/CSIMuUyATos", youtube2:"https://youtu.be/6FIAZTxdGOo", stream:"https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" };
   function youtubeId(url){
     var m = String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
     return m ? m[1] : "";
   }
   function validUrl(u){ return /^https?:\/\/[^\s]+\.[^\s]+/.test(String(u||"").trim()); }
 
+  function spotifyEmbed(url){
+    var m = String(url||"").match(/open\.spotify\.com\/(?:embed\/)?(album|track|playlist|artist)\/([A-Za-z0-9]+)/);
+    return m ? "https://open.spotify.com/embed/" + m[1] + "/" + m[2] + "?utm_source=generator&theme=0" : "";
+  }
+  function refreshVideo(frame, url){
+    if(!frame) return;
+    var id = youtubeId(url);
+    if(id && frame.getAttribute("data-yt") !== id){
+      frame.setAttribute("data-yt", id);
+      var old = frame.querySelector("iframe"); if(old) old.remove();
+      var veil = frame.querySelector(".video-veil"); if(veil) veil.style.display = "";
+    }
+  }
   function refreshLinks(){
     var listen = $("#spotifyOpen");
     if(listen && links.stream){ listen.href = links.stream; listen.target = "_blank"; listen.rel = "noopener"; }
-    /* first film follows the editor's YouTube field */
-    var first = document.querySelector("[data-video]");
-    if(first){
-      var id = youtubeId(links.youtube);
-      if(id) first.setAttribute("data-yt", id);
-      var old = first.querySelector("iframe"); if(old) old.remove();
-      var veil = first.querySelector(".video-veil"); if(veil) veil.style.display = "";
-    }
+    var player = $("#spotifyFrame"), embed = spotifyEmbed(links.stream);
+    if(player && embed && player.getAttribute("src") !== embed) player.src = embed;
+    refreshVideo($("#videoDopamine"), links.youtube);
+    refreshVideo($("#videoUfos"), links.youtube2);
+  }
+  function safeImageUrl(v){
+    v = String(v||"").trim();
+    return (/^https?:\/\/[^\s]+\.[^\s]+$/.test(v) || /^assets\/[A-Za-z0-9._-]+$/.test(v)) ? v : "";
   }
   $$("[data-video]").forEach(function(frame){
     frame.addEventListener("click", function(){
@@ -920,11 +964,19 @@ Until that text is supplied, this placeholder holds the composition of the page:
     if(!host.children.length){ var el2=document.createElement("p"); el2.textContent="Biography to be supplied."; host.appendChild(el2); }
   });
   bindText("edYoutube", function(v){ links.youtube = validUrl(v) ? v.trim() : ""; refreshLinks(); });
+  bindText("edYoutube2", function(v){ links.youtube2 = validUrl(v) ? v.trim() : ""; refreshLinks(); });
+  bindText("edThumb1", function(v){ var u = safeImageUrl(v); if(u) $("#thumbDopamine").src = u; });
+  bindText("edThumb2", function(v){ var u = safeImageUrl(v); if(u) $("#thumbUfos").src = u; });
+  bindText("edAlbumArt", function(v){ var u = safeImageUrl(v); if(u) $("#featuredArt").src = u; });
   bindText("edStream", function(v){ links.stream = validUrl(v) ? v.trim() : ""; refreshLinks(); });
   [0,1,2,3].forEach(function(i){
     bindText("edCap"+i, function(v){
       plateMeta[i][1] = v;
       if(currentPlate===i) $("#plateTitle").textContent = v;
+    });
+    bindText("edArt"+i, function(v){
+      var u = safeImageUrl(v), img = document.getElementById("plateImg"+i);
+      if(u && img) img.src = u;
     });
   });
   function applyReview(){
@@ -954,14 +1006,44 @@ Until that text is supplied, this placeholder holds the composition of the page:
     }
   });
 
+  /* Preview-editor persistence: this browser only (localStorage).
+     The launch CMS persists for every visitor; this preview does not. */
+  var STORE_KEY = "aac-preview-editor-v1";
   var defaults = {};
   $$("input,textarea", editor).forEach(function(el){ defaults[el.id] = el.value; });
+  var savedNote = $("#edSaved"), saveTimer = null;
+  function savePreview(){
+    try{
+      var data = {};
+      $$("input,textarea", editor).forEach(function(el){ data[el.id] = el.value; });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+      if(savedNote) savedNote.textContent = "Saved in this browser ✓";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function(){ if(savedNote) savedNote.textContent = "Saves in this browser only"; }, 2600);
+    }catch(e){ if(savedNote) savedNote.textContent = "Saving unavailable in this browser"; }
+  }
+  $$("input,textarea", editor).forEach(function(el){ el.addEventListener("input", savePreview); });
+  (function restorePreview(){
+    var data = null;
+    try{ data = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); }catch(e){ data = null; }
+    if(!data) return;
+    $$("input,textarea", editor).forEach(function(el){
+      if(Object.prototype.hasOwnProperty.call(data, el.id) && data[el.id] !== el.value){
+        el.value = data[el.id];
+        el.dispatchEvent(new Event("input", { bubbles:true }));
+      }
+    });
+    if(savedNote) savedNote.textContent = "Preview restored from this browser";
+  })();
   $("#editorReset").addEventListener("click", function(){
+    try{ window.localStorage.removeItem(STORE_KEY); }catch(e){}
     $$("input,textarea", editor).forEach(function(el){
       el.value = defaults[el.id] || "";
       el.dispatchEvent(new Event("input", { bubbles:true }));
     });
-    showToast("Editor demo reset to the <em>original placeholder content.</em>");
+    try{ window.localStorage.removeItem(STORE_KEY); }catch(e){}
+    if(savedNote) savedNote.textContent = "Preview reset — nothing saved";
+    showToast("Preview reset to the <em>original published content.</em>");
   });
 
   refreshLinks();
