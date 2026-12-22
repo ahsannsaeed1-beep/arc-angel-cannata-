@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Arc Angel Cannata — A Kaleidoscope of Madness. A surrealist art-rock universe: music, videos, artwork, reviews and bookings.">
+<link rel="icon" href="data:,">
+<title>Arc Angel Cannata — A Kaleidoscope of Madness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#102C35; --petrol-2:#0B2029; --petrol-3:#1A3F4C;
+  --parchment:#D7C6A3; --parchment-2:#E8DCC0; --parchment-3:#C9B58C;
+  --copper:#B66A43; --copper-2:#D08A5C;
+  --emerald:#1E6B5A; --garnet:#7A2E3A;
+  --ink:#14272F; --rail:196px;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-weight:300;color:var(--parchment-2);background:var(--petrol-2);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--copper-2);outline-offset:3px}
+::selection{background:var(--copper);color:#fff}
+
+/* grain */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
+
+/* ---------- vertical rail nav (desktop) ---------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:50;display:flex;flex-direction:column;
+  padding:34px 26px 28px;background:linear-gradient(180deg,#0D242E,#102C35 55%,#0B2029);
+  border-right:1px solid rgba(182,106,67,.45)}
+.rail::after{content:"";position:absolute;top:0;right:5px;bottom:0;width:1px;background:rgba(215,198,163,.16)}
+.monogram{font-family:var(--serif);font-size:30px;line-height:1;color:var(--parchment);letter-spacing:.06em}
+.monogram em{color:var(--copper-2);font-style:italic}
+.rail-brand{margin-top:10px;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(215,198,163,.75);line-height:1.9}
+.rail nav{margin-top:52px;display:flex;flex-direction:column;gap:4px}
+.rail nav a{position:relative;display:flex;align-items:baseline;gap:12px;text-decoration:none;padding:11px 2px;
+  font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,220,192,.78);transition:color .3s,padding-left .3s}
+.rail nav a .no{font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:0;color:var(--copper-2);opacity:.85}
+.rail nav a::after{content:"";position:absolute;left:0;bottom:6px;height:1px;width:0;background:var(--copper);transition:width .45s cubic-bezier(.6,0,.2,1)}
+.rail nav a:hover{color:var(--parchment-2);padding-left:8px}
+.rail nav a:hover::after,.rail nav a.active::after{width:100%}
+.rail nav a.active{color:#fff}
+.rail-foot{margin-top:auto}
+.rail-album{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--parchment);line-height:1.35}
+.rail-year{margin-top:8px;font-size:10px;letter-spacing:.32em;color:rgba(215,198,163,.6);text-transform:uppercase}
+.editor-open{margin-top:20px;width:100%;background:transparent;border:1px solid rgba(182,106,67,.65);color:var(--parchment-2);
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:12px 10px;transition:background .3s,color .3s}
+.editor-open:hover{background:var(--copper);color:#fff}
+
+/* ---------- top bar (tablet / mobile) ---------- */
+.topbar{display:none;position:fixed;top:0;left:0;right:0;z-index:55;align-items:center;justify-content:space-between;
+  padding:12px 18px;background:linear-gradient(180deg,rgba(11,32,41,.96),rgba(16,44,53,.92));backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(182,106,67,.45)}
+.topbar .tb-brand{font-family:var(--serif);font-size:19px;letter-spacing:.14em;color:var(--parchment);text-transform:uppercase}
+.topbar .tb-brand em{color:var(--copper-2)}
+.menu-btn{background:transparent;border:1px solid rgba(215,198,163,.5);color:var(--parchment-2);padding:9px 16px;
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.menu-btn .bars{display:inline-flex;flex-direction:column;gap:4px}
+.menu-btn .bars i{display:block;width:18px;height:1px;background:var(--parchment)}
+.mobile-menu{position:fixed;inset:0;z-index:70;background:radial-gradient(120% 90% at 80% 0%,#1A3F4C,#0B2029 70%);
+  display:none;flex-direction:column;justify-content:center;padding:84px 34px 40px}
+.mobile-menu.open{display:flex;animation:menuIn .4s ease both}
+@keyframes menuIn{from{opacity:0}to{opacity:1}}
+.mobile-menu a{display:flex;align-items:baseline;gap:16px;text-decoration:none;padding:13px 0;border-bottom:1px solid rgba(215,198,163,.16);
+  font-family:var(--serif);font-size:clamp(28px,7vw,38px);color:var(--parchment-2)}
+.mobile-menu a .no{font-style:italic;font-size:16px;color:var(--copper-2)}
+.mobile-menu .mm-close{position:absolute;top:14px;right:18px;background:transparent;border:1px solid rgba(215,198,163,.5);
+  color:var(--parchment-2);padding:9px 16px;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+.mobile-menu .mm-note{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:17px;color:rgba(215,198,163,.75)}
+
+/* ---------- split layout ---------- */
+.stage{margin-left:var(--rail)}
+.split{display:grid;grid-template-columns:58% 42%;align-items:start}
+.visual{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--petrol-2)}
+.visual .plate{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.visual .plate.on{opacity:1}
+.visual .plate img{width:100%;height:112%;object-fit:cover;object-position:center 30%;will-change:transform}
+.visual .plate.on img{animation:slowzoom 14s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.06)}to{transform:scale(1.0)}}
+.visual::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 78%,rgba(11,32,41,.55)),linear-gradient(0deg,rgba(11,32,41,.72),transparent 34%),linear-gradient(180deg,rgba(11,32,41,.35),transparent 26%)}
+.frame-line{position:absolute;inset:22px;border:1px solid rgba(215,198,163,.4);pointer-events:none;z-index:3}
+.frame-line::before{content:"";position:absolute;inset:5px;border:1px solid rgba(182,106,67,.35)}
+.plate-cap{position:absolute;left:44px;bottom:40px;z-index:4;color:var(--parchment-2);max-width:78%}
+.plate-cap .pc-no{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--copper-2)}
+.plate-cap .pc-title{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,32px);margin-top:6px;line-height:1.15}
+.plate-dots{position:absolute;right:44px;bottom:46px;z-index:4;display:flex;gap:8px}
+.plate-dots button{width:30px;height:30px;min-height:30px;padding:0;background:transparent;border:0;display:grid;place-items:center}
+.plate-dots button i{display:block;width:7px;height:7px;border-radius:50%;border:1px solid var(--parchment);transition:background .3s,transform .3s}
+.plate-dots button.on i{background:var(--copper);border-color:var(--copper);transform:scale(1.35)}
+
+/* ---------- editorial column ---------- */
+.column{min-width:0}
+section{padding:clamp(64px,9vh,110px) clamp(30px,4.2vw,64px);scroll-margin-top:0;position:relative}
+.sec-dark{background:radial-gradient(130% 80% at 100% 0%,#1C4554 0%,#102C35 52%,#0C232D 100%)}
+.sec-light{color:var(--ink);background:
+   radial-gradient(90% 60% at 0% 0%,rgba(182,106,67,.16),transparent 60%),
+   radial-gradient(80% 55% at 100% 100%,rgba(16,44,53,.14),transparent 60%),
+   linear-gradient(165deg,#E6D8B9,#D7C6A3 55%,#CDBA93)}
+.kicker{display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--copper-2)}
+.sec-light .kicker{color:#9A5636}
+.kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(182,106,67,.8),transparent)}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;line-height:1.04}
+h2{font-size:clamp(36px,3.6vw,54px);margin-top:22px;letter-spacing:.01em}
+h2 em{font-style:italic;color:var(--copper-2)}
+.sec-light h2 em{color:#9A5636}
+.lede{font-size:17px;line-height:1.75;margin-top:24px;max-width:52ch}
+.sec-dark .lede{color:rgba(232,220,192,.88)}
+.sec-light .lede{color:#33454E}
+.caption{font-family:var(--serif);font-style:italic;font-size:16.5px}
+.chip{display:inline-block;margin-top:22px;padding:7px 14px;border:1px solid rgba(182,106,67,.7);border-radius:999px;
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase}
+.sec-light .chip{color:#8A4E30}
+.sec-dark .chip{color:var(--copper-2)}
+.inline-art{display:none;margin:34px 0 0}
+.inline-art img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(182,106,67,.55);outline:1px solid rgba(215,198,163,.35);outline-offset:6px}
+.inline-art figcaption{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:15.5px;opacity:.8}
+
+/* hero */
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.hero .artist{font-size:clamp(46px,4.6vw,72px);text-transform:uppercase;letter-spacing:.04em;margin-top:26px;color:#F2E8D2}
+.hero .artist span{display:block}
+.hero .artist .thin{font-style:italic;text-transform:none;letter-spacing:0;color:var(--parchment)}
+.album-rule{display:flex;align-items:center;gap:16px;margin-top:34px}
+.album-rule i{height:1px;flex:1;background:rgba(215,198,163,.35)}
+.album-rule .diamond{width:9px;height:9px;background:var(--copper);transform:rotate(45deg);flex:none}
+.album-label{margin-top:26px;font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:rgba(215,198,163,.7)}
+.album-title{font-family:var(--serif);font-style:italic;font-size:clamp(32px,3.4vw,50px);line-height:1.12;margin-top:10px;color:var(--parchment)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:15px 26px;font-size:12px;letter-spacing:.24em;
+  text-transform:uppercase;border:1px solid var(--copper);transition:background .3s,color .3s,transform .3s;background:transparent;color:var(--parchment-2)}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--copper);color:#FFF6E8}
+.btn-solid:hover{background:#A35C38}
+.btn-ghost:hover{background:rgba(182,106,67,.18)}
+.btn .play{width:0;height:0;border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.scroll-cue{margin-top:54px;display:inline-flex;align-items:center;gap:14px;background:none;border:0;color:rgba(215,198,163,.75);
+  font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;padding:8px 0;text-align:left}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(180deg,var(--copper),transparent);position:relative;overflow:hidden}
+.scroll-cue .line::after{content:"";position:absolute;left:0;top:-14px;width:1px;height:14px;background:#fff;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{top:-14px}70%,100%{top:46px}}
+
+/* about */
+.bio p{font-size:16.5px;line-height:1.85;margin:0 0 20px;color:#2C3E46}
+.bio p:first-of-type::first-letter{font-family:var(--serif);font-size:56px;line-height:.85;float:left;padding:6px 12px 0 0;color:#9A5636}
+.facet-list{margin-top:36px;border-top:1px solid rgba(16,44,53,.25)}
+.facet{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid rgba(16,44,53,.18);align-items:baseline}
+.facet dt{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#9A5636;margin:0}
+.facet dd{margin:0;font-family:var(--serif);font-style:italic;font-size:18px;color:#33454E}
+
+/* music */
+.featured{margin-top:38px;border:1px solid rgba(215,198,163,.3);padding:14px;background:rgba(11,32,41,.35)}
+.featured .f-art{position:relative;overflow:hidden}
+.featured .f-art img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.featured:hover .f-art img{transform:scale(1.045)}
+.featured .f-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 6px 6px;flex-wrap:wrap}
+.featured .f-title{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--parchment)}
+.featured .f-sub{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(215,198,163,.65)}
+.video-frame{margin-top:30px;position:relative;aspect-ratio:16/9;border:1px solid rgba(182,106,67,.6);overflow:hidden;background:#0B2029}
+.video-frame img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:radial-gradient(70% 80% at 50% 45%,transparent,rgba(11,32,41,.72));text-align:center;padding:20px}
+.big-play{width:74px;height:74px;border-radius:50%;border:1px solid var(--parchment);background:rgba(16,44,53,.55);
+  display:grid;place-items:center;transition:transform .3s,background .3s}
+.big-play:hover{transform:scale(1.08);background:var(--copper)}
+.big-play span{width:0;height:0;border-left:18px solid #F2E8D2;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.video-veil p{margin:0;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--parchment-2)}
+.video-veil small{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(215,198,163,.75)}
+.link-rows{margin-top:34px;border-top:1px solid rgba(215,198,163,.25)}
+.link-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid rgba(215,198,163,.18);padding:19px 4px;color:var(--parchment-2);text-decoration:none;transition:padding-left .3s,background .3s}
+.link-row:hover{padding-left:12px;background:rgba(215,198,163,.05)}
+.link-row .lr-name{font-family:var(--serif);font-size:23px}
+.link-row .lr-note{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-2);white-space:nowrap}
+.link-row .lr-arrow{font-family:var(--serif);font-size:22px;color:var(--copper-2)}
+.tracks{margin-top:36px}
+.tracks h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:24px;margin:0 0 8px;color:var(--parchment)}
+.track{display:flex;gap:18px;align-items:baseline;padding:13px 4px;border-bottom:1px dotted rgba(215,198,163,.3);font-size:15px;color:rgba(232,220,192,.85)}
+.track .t-no{font-family:var(--serif);font-style:italic;color:var(--copper-2);width:26px;flex:none}
+.track .t-time{margin-left:auto;font-size:12px;letter-spacing:.18em;color:rgba(215,198,163,.6)}
+
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;align-items:start}
+.g-item{margin:0;cursor:pointer;display:flex;flex-direction:column}
+.g-item .g-frame{width:100%;aspect-ratio:1/1;flex:none;overflow:hidden;border:1px solid rgba(16,44,53,.35);outline:1px solid rgba(182,106,67,.5);outline-offset:5px}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.g-item:hover img,.g-item:focus-visible img{transform:scale(1.06)}
+.g-item figcaption{margin-top:16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.g-item .g-title{font-family:var(--serif);font-style:italic;font-size:18px;color:#24363F}
+.g-item .g-no{font-size:10px;letter-spacing:.26em;color:#9A5636;white-space:nowrap}
+
+/* reviews */
+.review-stage{margin-top:44px;text-align:left;position:relative;padding-left:8px}
+.big-quote{font-family:var(--serif);font-size:110px;line-height:.6;color:var(--copper);opacity:.85}
+.review-text{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,36px);line-height:1.35;color:var(--parchment-2);margin:26px 0 0;max-width:26ch}
+.review-src{margin-top:24px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper-2)}
+.review-list{margin-top:40px;display:grid;gap:0;border-top:1px solid rgba(215,198,163,.25)}
+.review-list blockquote{margin:0;padding:24px 4px;border-bottom:1px solid rgba(215,198,163,.18)}
+.review-list p{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;margin:0;color:var(--parchment-2)}
+.review-list cite{display:block;margin-top:12px;font-style:normal;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--copper-2)}
+
+/* contact */
+.contact-mail{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:21px;color:#33454E}
+.contact-mail a{color:#9A5636;text-decoration:none;border-bottom:1px solid rgba(154,86,54,.5)}
+form{margin-top:36px;display:grid;gap:22px}
+.field label{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#9A5636;margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,251,240,.45);border:1px solid rgba(16,44,53,.4);
+  padding:15px 16px;font-family:var(--sans);font-weight:300;font-size:16px;color:var(--ink);border-radius:0;appearance:none}
+.field textarea{min-height:132px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--copper);outline-offset:1px;background:rgba(255,251,240,.75)}
+.field .err{display:none;margin-top:8px;font-size:13.5px;color:#8E2F3C}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#8E2F3C}
+.field.invalid .err{display:block}
+.form-note{font-size:13.5px;line-height:1.65;color:#5A4A38;margin:0}
+.submit-btn{justify-self:start;background:var(--petrol);color:var(--parchment-2);border:1px solid var(--petrol);
+  padding:16px 34px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;transition:background .3s,transform .3s}
+.submit-btn:hover{background:var(--copper);border-color:var(--copper);transform:translateY(-2px)}
+.form-status{display:none;padding:20px 22px;border:1px solid;line-height:1.65;font-size:15px}
+.form-status.show{display:block}
+.form-status.ok{border-color:var(--emerald);background:rgba(30,107,90,.12);color:#173F35}
+.form-status.bad{border-color:#8E2F3C;background:rgba(122,46,58,.1);color:#6E2430}
+.form-status strong{font-family:var(--serif);font-style:italic;font-size:19px;display:block;margin-bottom:4px}
+
+/* footer */
+footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029);border-top:1px solid rgba(182,106,67,.5);
+  padding:54px clamp(30px,4.2vw,64px) 0}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:34px;flex-wrap:wrap;padding-bottom:40px}
+.foot-brand{font-family:var(--serif);font-size:30px;letter-spacing:.1em;text-transform:uppercase;color:var(--parchment)}
+.foot-brand em{color:var(--copper-2)}
+.foot-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:rgba(215,198,163,.75);margin-top:8px}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials button{background:transparent;border:1px solid rgba(215,198,163,.4);color:var(--parchment-2);padding:10px 18px;
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,border-color .3s}
+.socials button:hover{background:rgba(182,106,67,.25);border-color:var(--copper)}
+.foot-bar{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:14px;white-space:nowrap;
+  border-top:1px solid rgba(215,198,163,.18);padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-size:12px;letter-spacing:.08em;color:rgba(215,198,163,.75)}
+.foot-bar a{color:var(--parchment-2);text-decoration:none;border-bottom:1px solid rgba(182,106,67,.6);padding:4px 0}
+.foot-bar a:hover{color:var(--copper-2)}
+.foot-bar .fb-mid a{border-bottom:0;letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,24,31,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 34px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(920px,94vw);max-height:72vh;object-fit:contain;border:1px solid rgba(215,198,163,.45);outline:1px solid rgba(182,106,67,.5);outline-offset:7px}
+.lb-cap{margin-top:26px;text-align:center}
+.lb-cap .lb-title{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--parchment)}
+.lb-cap .lb-no{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper-2);margin-top:6px}
+.lb-btn{position:absolute;background:transparent;border:1px solid rgba(215,198,163,.5);color:var(--parchment-2);
+  width:52px;height:52px;border-radius:50%;font-size:22px;display:grid;place-items:center;transition:background .3s}
+.lb-btn:hover{background:var(--copper)}
+.lb-close{top:18px;right:18px}
+.lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+.lb-next{right:16px;top:50%;transform:translateY(-50%)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);
+  z-index:95;background:#0D242E;border:1px solid var(--copper);color:var(--parchment-2);padding:15px 24px;max-width:min(520px,90vw);
+  font-size:14.5px;line-height:1.55;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast em{font-family:var(--serif);color:var(--copper-2)}
+
+/* ---------- content editor ---------- */
+.editor-fab{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:65;
+  background:var(--copper);color:#FFF6E8;border:1px solid #8A4E30;padding:14px 22px;font-size:11px;letter-spacing:.24em;
+  text-transform:uppercase;box-shadow:0 14px 38px rgba(0,0,0,.4);transition:transform .3s,background .3s}
+.editor-fab:hover{transform:translateY(-2px);background:#A35C38}
+.editor{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);z-index:85;background:linear-gradient(180deg,#F0E5CC,#E2D3AE);
+  color:var(--ink);display:none;flex-direction:column;
+  box-shadow:-24px 0 70px rgba(0,0,0,.45)}
+.editor.open{display:flex;animation:editorIn .5s cubic-bezier(.7,0,.2,1) both}
+@keyframes editorIn{from{transform:translateX(105%)}to{transform:translateX(0)}}
+.editor-head{padding:26px 28px 20px;border-bottom:1px solid rgba(16,44,53,.25);display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.editor-head h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:0;line-height:1.1}
+.editor-head h3 em{color:#9A5636}
+.editor-head p{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#4A3F2E;max-width:34ch}
+.editor-close{background:transparent;border:1px solid rgba(16,44,53,.45);color:var(--ink);padding:9px 15px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;flex:none}
+.editor-body{overflow-y:auto;padding:24px 28px 30px;display:grid;gap:26px}
+.ed-group{border-top:1px solid rgba(16,44,53,.2);padding-top:20px}
+.ed-group:first-child{border-top:0;padding-top:0}
+.ed-group h4{margin:0 0 16px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#9A5636;font-weight:500}
+.ed-field{margin-bottom:16px}
+.ed-field label{display:block;font-size:12.5px;letter-spacing:.06em;margin-bottom:7px;color:#33454E}
+.ed-field input,.ed-field textarea{width:100%;background:rgba(255,251,240,.65);border:1px solid rgba(16,44,53,.35);
+  padding:12px 14px;font-family:var(--sans);font-weight:300;font-size:15px;color:var(--ink);border-radius:0}
+.ed-field textarea{min-height:96px;resize:vertical;line-height:1.6}
+.ed-field input:focus,.ed-field textarea:focus{outline:2px solid var(--copper);outline-offset:1px}
+.ed-hint{font-size:12.5px;line-height:1.6;color:#6B5B42;margin:-6px 0 16px}
+.editor-foot{padding:18px 28px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid rgba(16,44,53,.25);
+  display:flex;gap:12px;align-items:center}
+.ed-reset{background:transparent;border:1px solid rgba(16,44,53,.5);color:var(--ink);padding:12px 20px;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.ed-live{font-family:var(--serif);font-style:italic;font-size:15.5px;color:#9A5636}
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(8,24,31,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* reveal */
+.reveal.in{animation:riseIn .9s cubic-bezier(.2,.6,.2,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ---------- tablet ---------- */
+@media (max-width:1180px){
+  .rail{display:none}
+  .topbar{display:flex}
+  .stage,footer{margin-left:0}
+  .split{grid-template-columns:52% 48%}
+  .visual{top:0}
+  section{scroll-margin-top:64px}
+  .hero{padding-top:120px}
+}
+@media (max-width:820px){
+  .split{display:block}
+  .visual{position:relative;height:64vh;height:64dvh;top:auto}
+  .frame-line{inset:14px}
+  .plate-cap{left:28px;bottom:28px}
+  .plate-dots{right:20px;bottom:auto;top:78px;flex-direction:column}
+  .hero{min-height:0;padding-top:56px}
+  section{padding:60px 24px}
+  .inline-art{display:block}
+  .gallery-grid{gap:18px}
+  .facet{grid-template-columns:1fr;gap:6px}
+  .foot-bar{font-size:10.5px;gap:10px}
+  .foot-bar .fb-mid{display:none}
+  footer{padding-left:24px;padding-right:24px}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .editor-fab{right:16px;padding:13px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+<script>window.__IMGS=window.__IMGS||{};function __swap(){document.querySelectorAll('img[src^="__IMG_"]').forEach(function(i){var k=i.getAttribute('src').replace('__IMG_','').replace('__','');if(window.__IMGS[k])i.src=window.__IMGS[k];});document.querySelectorAll('[style*="__IMG_"]').forEach(function(e){var s=e.getAttribute('style');var m=s.match(/__IMG_(k\d+)__/g);if(m)m.forEach(function(t){var k=t.replace('__IMG_','').replace('__','');if(window.__IMGS[k])e.setAttribute('style',s.split(t).join(window.__IMGS[k]));});});}new MutationObserver(__swap).observe(document.documentElement,{childList:true,subtree:true,attributes:true});setInterval(__swap,400);document.addEventListener('DOMContentLoaded',__swap);</script><script src="d1.js"></script><script src="d2.js"></script></head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- vertical rail -->
+<header class="rail">
+  <div>
+    <div class="monogram">A<em>A</em>C</div>
+    <div class="rail-brand">Arc Angel<br>Cannata</div>
+  </div>
+  <nav aria-label="Primary">
+    <a href="#home" data-nav="home" class="active"><span class="no">i.</span>Home</a>
+    <a href="#about" data-nav="about"><span class="no">ii.</span>About</a>
+    <a href="#music" data-nav="music"><span class="no">iii.</span>Music &amp; Videos</a>
+    <a href="#gallery" data-nav="gallery"><span class="no">iv.</span>Gallery</a>
+    <a href="#reviews" data-nav="reviews"><span class="no">v.</span>Reviews</a>
+    <a href="#contact" data-nav="contact"><span class="no">vi.</span>Contact &amp; Bookings</a>
+  </nav>
+  <div class="rail-foot">
+    <div class="rail-album" data-bind="albumTitle">A Kaleidoscope of Madness</div>
+    <div class="rail-year">The new album · 2027</div>
+    <button class="editor-open" type="button" data-editor-open>Content Editor</button>
+  </div>
+</header>
+
+<!-- top bar -->
+<div class="topbar">
+  <div class="tb-brand">Arc Angel <em>Cannata</em></div>
+  <button class="menu-btn" type="button" id="menuOpen" aria-haspopup="true" aria-expanded="false">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+  </button>
+</div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site menu">
+  <button class="mm-close" type="button" id="menuClose">Close</button>
+  <a href="#home"><span class="no">i.</span>Home</a>
+  <a href="#about"><span class="no">ii.</span>About</a>
+  <a href="#music"><span class="no">iii.</span>Music &amp; Videos</a>
+  <a href="#gallery"><span class="no">iv.</span>Gallery</a>
+  <a href="#reviews"><span class="no">v.</span>Reviews</a>
+  <a href="#contact"><span class="no">vi.</span>Contact &amp; Bookings</a>
+  <button class="editor-open" type="button" data-editor-open style="margin-top:28px">Content Editor</button>
+  <p class="mm-note" data-bind="albumTitle">A Kaleidoscope of Madness</p>
+</div>
+
+<main class="stage">
+  <div class="split">
+    <!-- anchored artwork -->
+    <div class="visual" aria-label="Album artwork plates">
+      <div class="plate on" data-plate="0"><img src="__IMG_k1__" alt="Surrealist painting of a monumental classical sculpture head rising from still water beneath floating arches and copper geometry" loading="eager" fetchpriority="high"></div>
+      <div class="plate" data-plate="1"><img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring and fragmented archway above a teal sea" loading="eager"></div>
+      <div class="plate" data-plate="2"><img src="__IMG_k0__" alt="Kaleidoscopic mandala painting of classical sculpture fragments, copper rings and jewel forms" loading="eager"></div>
+      <div class="plate" data-plate="3"><img src="__IMG_k3__" alt="Surrealist painting of an impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
+      <div class="frame-line" aria-hidden="true"></div>
+      <div class="plate-cap">
+        <div class="pc-no" id="plateNo">Plate I — The Album Cover</div>
+        <div class="pc-title" id="plateTitle">The Sleeper Above the Water</div>
+      </div>
+      <div class="plate-dots" role="group" aria-label="Choose artwork plate">
+        <button type="button" class="on" data-dot="0" aria-label="Plate 1"><i></i></button>
+        <button type="button" data-dot="1" aria-label="Plate 2"><i></i></button>
+        <button type="button" data-dot="2" aria-label="Plate 3"><i></i></button>
+        <button type="button" data-dot="3" aria-label="Plate 4"><i></i></button>
+      </div>
+    </div>
+
+    <!-- editorial column -->
+    <div class="column">
+
+      <section class="hero sec-dark" id="home" data-plate-target="0">
+        <div class="kicker reveal">Independent Recording Artist</div>
+        <h1 class="artist reveal"><span>Arc Angel</span><span class="thin">Cannata</span></h1>
+        <div class="album-rule reveal" aria-hidden="true"><i></i><span class="diamond"></span><i></i></div>
+        <div class="album-label reveal">The new album</div>
+        <div class="album-title reveal" data-bind="albumTitle">A Kaleidoscope of Madness</div>
+        <p class="lede reveal" data-bind="albumIntro">A surrealist song-cycle of stone, water and refracted light — progressive art-rock composed like a gatefold painting, to be entered slowly and explored in full.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-solid" href="#music" id="listenBtn"><span class="play" aria-hidden="true"></span>Listen Now</a>
+          <a class="btn btn-ghost" href="#music">Explore the Music</a>
+        </div>
+        <button class="scroll-cue reveal" type="button" data-scrollto="about">
+          <span class="line" aria-hidden="true"></span>Scroll to enter the exhibition
+        </button>
+      </section>
+
+      <section class="sec-light" id="about" data-plate-target="1">
+        <div class="kicker reveal">About</div>
+        <h2 class="reveal">The Artist <em>Behind the Music</em></h2>
+        <span class="chip reveal">Placeholder biography — artist copy to be supplied</span>
+        <figure class="inline-art reveal">
+          <img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring" loading="eager">
+          <figcaption>Plate II — The Reaching Hand. Original artwork for this release.</figcaption>
+        </figure>
+        <div class="bio reveal" style="margin-top:34px" data-bind="bio">
+          <p>This space is reserved for Arc Angel Cannata's own biography — the musical journey, the influences and the philosophy behind the work, in the artist's own words.</p>
+          <p>Until that text is supplied, this placeholder holds the composition of the page: an editorial portrait in prose, set beside the artwork it describes. Nothing here is presented as fact.</p>
+        </div>
+        <dl class="facet-list reveal">
+          <div class="facet"><dt>Musical Journey</dt><dd>To be supplied by the artist</dd></div>
+          <div class="facet"><dt>Influences</dt><dd>To be supplied by the artist</dd></div>
+          <div class="facet"><dt>Philosophy</dt><dd>To be supplied by the artist</dd></div>
+        </dl>
+      </section>
+
+      <section class="sec-dark" id="music" data-plate-target="2">
+        <div class="kicker reveal">Music &amp; Videos</div>
+        <h2 class="reveal">Sound. Vision. <em>Experience.</em></h2>
+        <p class="lede reveal">The featured album, its films and its listening links — gathered as one room of the exhibition. Streaming and video destinations are added here the moment the artist supplies them.</p>
+
+        <div class="featured reveal" id="featured">
+          <div class="f-art"><img src="__IMG_k0__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"></div>
+          <div class="f-meta">
+            <div class="f-title" data-bind="albumTitle">A Kaleidoscope of Madness</div>
+            <div class="f-sub">Featured Album · 2027</div>
+          </div>
+        </div>
+
+        <div class="video-frame reveal" id="videoFrame">
+          <img src="__IMG_k3__" alt="Surrealist labyrinth artwork behind the video player" loading="eager">
+          <div class="video-veil" id="videoVeil">
+            <button class="big-play" type="button" id="videoPlay" aria-label="Play featured video"><span></span></button>
+            <p>Featured film</p>
+            <small>YouTube link to be supplied</small>
+          </div>
+        </div>
+
+        <div class="link-rows reveal">
+          <button class="link-row" type="button" data-linkrow="youtube">
+            <span class="lr-name">Watch on YouTube</span><span class="lr-note" data-note="youtube">Link to be supplied</span><span class="lr-arrow">→</span>
+          </button>
+          <button class="link-row" type="button" data-linkrow="stream">
+            <span class="lr-name">Listen / Stream</span><span class="lr-note" data-note="stream">Link to be supplied</span><span class="lr-arrow">→</span>
+          </button>
+          <button class="link-row" type="button" data-linkrow="album">
+            <span class="lr-name">Album Page</span><span class="lr-note">Link to be supplied</span><span class="lr-arrow">→</span>
+          </button>
+        </div>
+
+        <div class="tracks reveal">
+          <h3>Track listing — to be confirmed</h3>
+          <div class="track"><span class="t-no">i.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
+          <div class="track"><span class="t-no">ii.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
+          <div class="track"><span class="t-no">iii.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
+          <div class="track"><span class="t-no">iv.</span>Track title to be confirmed<span class="t-time">—:—</span></div>
+        </div>
+      </section>
+
+      <section class="sec-light" id="gallery" data-plate-target="3">
+        <div class="kicker reveal">Gallery</div>
+        <h2 class="reveal">Beyond the <em>Ordinary</em></h2>
+        <p class="lede reveal">Album artwork and original surrealist plates created for this release. Select any plate to view it at full scale.</p>
+        <div class="gallery-grid reveal" id="galleryGrid">
+          <figure class="g-item g-tall" tabindex="0" role="button" aria-label="View plate: The Sleeper Above the Water">
+            <div class="g-frame"><img src="__IMG_k1__" alt="Monumental classical sculpture head above still water with floating arches" loading="eager"></div>
+            <figcaption><span class="g-title" data-caption="0">The Sleeper Above the Water</span><span class="g-no">Plate I</span></figcaption>
+          </figure>
+          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: Kaleidoscope Mandala">
+            <div class="g-frame"><img src="__IMG_k0__" alt="Kaleidoscopic mandala of sculpture fragments and copper rings" loading="eager"></div>
+            <figcaption><span class="g-title" data-caption="1">Kaleidoscope Mandala</span><span class="g-no">Plate II</span></figcaption>
+          </figure>
+          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: The Reaching Hand">
+            <div class="g-frame"><img src="__IMG_k2__" alt="Marble hand reaching toward a copper ring above the sea" loading="eager"></div>
+            <figcaption><span class="g-title" data-caption="2">The Reaching Hand</span><span class="g-no">Plate III</span></figcaption>
+          </figure>
+          <figure class="g-item g-wide" tabindex="0" role="button" aria-label="View plate: Labyrinth of the Eclipse">
+            <div class="g-frame"><img src="__IMG_k3__" alt="Impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
+            <figcaption><span class="g-title" data-caption="3">Labyrinth of the Eclipse</span><span class="g-no">Plate IV</span></figcaption>
+          </figure>
+          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: Detail — The Suspended Arches">
+            <div class="g-frame"><img src="__IMG_k1__" alt="Detail of suspended classical arches and kaleidoscopic fragments" loading="eager" style="object-position:82% 8%;transform:scale(1.6)"></div>
+            <figcaption><span class="g-title">Detail — The Suspended Arches</span><span class="g-no">Study</span></figcaption>
+          </figure>
+          <figure class="g-item g-sq" tabindex="0" role="button" aria-label="View plate: Detail — The Watching Eye">
+            <div class="g-frame"><img src="__IMG_k0__" alt="Detail of the central eye within copper rings" loading="eager" style="object-position:50% 50%;transform:scale(1.9)"></div>
+            <figcaption><span class="g-title">Detail — The Watching Eye</span><span class="g-no">Study</span></figcaption>
+          </figure>
+        </div>
+        <p class="caption reveal" style="margin-top:30px;color:#5A4A38">Further plates are added through the Content Editor as the artist releases them.</p>
+      </section>
+
+      <section class="sec-dark" id="reviews" data-plate-target="2">
+        <div class="kicker reveal">Reviews</div>
+        <h2 class="reveal">Words That <em>Resonate</em></h2>
+        <div class="review-stage reveal" id="reviewPlaceholder">
+          <div class="big-quote" aria-hidden="true">&ldquo;</div>
+          <p class="review-text">Press and audience reviews will be exhibited here, exactly as published.</p>
+          <div class="review-src">Awaiting supplied reviews</div>
+          <span class="chip">No quotations are invented for this page</span>
+        </div>
+        <div class="review-list" id="reviewList" hidden></div>
+      </section>
+
+      <section class="sec-light" id="contact" data-plate-target="0">
+        <div class="kicker reveal">Contact &amp; Bookings</div>
+        <h2 class="reveal">Let's Create Something <em>Extraordinary</em></h2>
+        <p class="lede reveal">For bookings, collaborations, press and general enquiries — write to the studio below.</p>
+        <p class="contact-mail reveal" id="contactMail">Direct email: <em>to be confirmed</em></p>
+
+        <form id="contactForm" novalidate class="reveal">
+          <div class="field" data-field="name">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="Full name">
+            <p class="err">Please enter your name.</p>
+          </div>
+          <div class="field" data-field="email">
+            <label for="fEmail">Email address</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            <p class="err">Please enter a valid email address.</p>
+          </div>
+          <div class="field" data-field="type">
+            <label for="fType">Enquiry type</label>
+            <select id="fType" name="type">
+              <option value="">Select an enquiry type…</option>
+              <option>Booking / Live performance</option>
+              <option>Collaboration</option>
+              <option>Press &amp; interviews</option>
+              <option>Licensing</option>
+              <option>General enquiry</option>
+            </select>
+            <p class="err">Please choose an enquiry type.</p>
+          </div>
+          <div class="field" data-field="message">
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" name="message" placeholder="Tell us about your event, idea or question…"></textarea>
+            <p class="err">Please write a message of at least 10 characters.</p>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          <button class="submit-btn" type="submit">Send Enquiry</button>
+          <p class="form-note">Demonstration form — submitting validates your enquiry on this page only; nothing is sent or stored. The live mailbox is connected at launch.</p>
+        </form>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand">Arc Angel <em>Cannata</em></div>
+      <div class="foot-tag" data-bind="albumTitle">A Kaleidoscope of Madness</div>
+    </div>
+    <div class="socials" aria-label="Social links (to be supplied)">
+      <button type="button" data-social="YouTube">YouTube · TBC</button>
+      <button type="button" data-social="Instagram">Instagram · TBC</button>
+      <button type="button" data-social="Facebook">Facebook · TBC</button>
+      <button type="button" data-editor-open>Content Editor</button>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>© 2027 Arc Angel Cannata</span>
+    <span class="fb-mid"><a href="#contact">Contact</a></span>
+    <span><a href="https://searingwebdesign.com/" target="_blank" rel="noopener">Created by Searing Web Design</a></span>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close viewer">×</button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous plate">‹</button>
+  <img id="lbImg" src="__IMG_k1__" alt="">
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next plate">›</button>
+  <div class="lb-cap"><div class="lb-title" id="lbTitle"></div><div class="lb-no" id="lbNo"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- content editor -->
+<aside class="editor" id="editor" role="dialog" aria-modal="true" aria-label="Content editor">
+  <div class="editor-head">
+    <div>
+      <h3>Content <em>Editor</em></h3>
+      <p>Editor concept — every edit updates this page live, in-session. The full persistent CMS is connected at launch.</p>
+    </div>
+    <button class="editor-close" type="button" id="editorClose">Close</button>
+  </div>
+  <div class="editor-body">
+    <div class="ed-group">
+      <h4>Featured Album</h4>
+      <div class="ed-field"><label for="edAlbumTitle">Album title</label>
+        <input id="edAlbumTitle" type="text" value="A Kaleidoscope of Madness"></div>
+      <div class="ed-field"><label for="edAlbumIntro">Album introduction</label>
+        <textarea id="edAlbumIntro">A surrealist song-cycle of stone, water and refracted light — progressive art-rock composed like a gatefold painting, to be entered slowly and explored in full.</textarea></div>
+    </div>
+    <div class="ed-group">
+      <h4>Biography</h4>
+      <div class="ed-field"><label for="edBio">Biography text (blank line = new paragraph)</label>
+        <textarea id="edBio" style="min-height:150px">This space is reserved for Arc Angel Cannata's own biography — the musical journey, the influences and the philosophy behind the work, in the artist's own words.
+
+Until that text is supplied, this placeholder holds the composition of the page: an editorial portrait in prose, set beside the artwork it describes. Nothing here is presented as fact.</textarea></div>
+    </div>
+    <div class="ed-group">
+      <h4>Music &amp; Video Links</h4>
+      <div class="ed-field"><label for="edYoutube">YouTube video URL</label>
+        <input id="edYoutube" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>
+      <p class="ed-hint">Paste a YouTube link and the featured player embeds it immediately.</p>
+      <div class="ed-field"><label for="edStream">Streaming / listen URL</label>
+        <input id="edStream" type="url" placeholder="https://…"></div>
+      <p class="ed-hint">This becomes the destination of “Listen Now” and the Listen / Stream row.</p>
+    </div>
+    <div class="ed-group">
+      <h4>Gallery Captions</h4>
+      <div class="ed-field"><label for="edCap0">Plate I caption</label><input id="edCap0" type="text" value="The Sleeper Above the Water"></div>
+      <div class="ed-field"><label for="edCap1">Plate II caption</label><input id="edCap1" type="text" value="Kaleidoscope Mandala"></div>
+      <div class="ed-field"><label for="edCap2">Plate III caption</label><input id="edCap2" type="text" value="The Reaching Hand"></div>
+      <div class="ed-field"><label for="edCap3">Plate IV caption</label><input id="edCap3" type="text" value="Labyrinth of the Eclipse"></div>
+    </div>
+    <div class="ed-group">
+      <h4>Reviews</h4>
+      <div class="ed-field"><label for="edReview">Review quotation (real reviews only)</label>
+        <textarea id="edReview" placeholder="Paste a genuine published quotation…"></textarea></div>
+      <div class="ed-field"><label for="edReviewSrc">Source / publication</label>
+        <input id="edReviewSrc" type="text" placeholder="Publication or reviewer name"></div>
+      <p class="ed-hint">Adding a quotation replaces the awaiting-reviews placeholder in the Reviews room.</p>
+    </div>
+    <div class="ed-group">
+      <h4>Contact</h4>
+      <div class="ed-field"><label for="edEmail">Contact email</label>
+        <input id="edEmail" type="email" placeholder="bookings@example.com"></div>
+    </div>
+  </div>
+  <div class="editor-foot">
+    <button class="ed-reset" type="button" id="editorReset">Reset demo</button>
+    <span class="ed-live">Edits apply live →</span>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* toast */
+  var toast = $("#toast"), toastTimer = null;
+  function showToast(html){
+    toast.innerHTML = html; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 4200);
+  }
+
+  /* mobile menu */
+  var menu = $("#mobileMenu"), menuOpen = $("#menuOpen");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    menuOpen.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  menuOpen.addEventListener("click", function(){ setMenu(true); });
+  $("#menuClose").addEventListener("click", function(){ setMenu(false); });
+  $$("a", menu).forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+
+  /* anchored artwork plates */
+  var plates = $$(".visual .plate"), dots = $$("[data-dot]");
+  var plateMeta = [
+    ["Plate I — The Album Cover","The Sleeper Above the Water"],
+    ["Plate II — Inner Sleeve","The Reaching Hand"],
+    ["Plate III — The Kaleidoscope","Kaleidoscope Mandala"],
+    ["Plate IV — Gatefold Panorama","Labyrinth of the Eclipse"]
+  ];
+  var currentPlate = 0, plateLockUntil = 0;
+  function setPlate(i){
+    if(i === currentPlate && plates[i].classList.contains("on")) return;
+    currentPlate = i;
+    plates.forEach(function(p,j){ p.classList.toggle("on", j===i); });
+    dots.forEach(function(d,j){ d.classList.toggle("on", j===i); });
+    $("#plateNo").textContent = plateMeta[i][0];
+    $("#plateTitle").textContent = plateMeta[i][1];
+  }
+  dots.forEach(function(d){
+    d.addEventListener("click", function(){
+      plateLockUntil = Date.now() + 6000;
+      setPlate(parseInt(d.getAttribute("data-dot"),10));
+    });
+  });
+
+  /* section observer: plate + nav + reveal */
+  var navLinks = $$("[data-nav]");
+  var secObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        if(Date.now() > plateLockUntil) setPlate(parseInt(e.target.getAttribute("data-plate-target"),10));
+        navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-nav") === e.target.id); });
+      }
+    });
+  }, { rootMargin: "-42% 0px -42% 0px" });
+  $$("section[data-plate-target]").forEach(function(s){ secObs.observe(s); });
+
+  var revObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); revObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach(function(el){ revObs.observe(el); });
+
+  /* parallax on anchored artwork */
+  if(!reduced){
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY || 0;
+        var img = plates[currentPlate] ? plates[currentPlate].querySelector("img") : null;
+        if(img) img.style.translate = "0 " + Math.max(-46, Math.min(0, -y * 0.045)) + "px";
+        ticking = false;
+      });
+    }, { passive:true });
+  }
+
+  /* scroll cue */
+  $$("[data-scrollto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById(b.getAttribute("data-scrollto"));
+      if(t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    });
+  });
+
+  /* ---------- link state (editor-driven) ---------- */
+  var links = { youtube:"", stream:"" };
+  function youtubeId(url){
+    var m = String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  }
+  function validUrl(u){ return /^https?:\/\/[^\s]+\.[^\s]+/.test(String(u||"").trim()); }
+
+  function refreshLinks(){
+    $$("[data-note]").forEach(function(n){
+      var k = n.getAttribute("data-note");
+      n.textContent = links[k] ? "Open ↗" : "Link to be supplied";
+    });
+    var listen = $("#listenBtn");
+    if(links.stream){ listen.href = links.stream; listen.target = "_blank"; listen.rel = "noopener"; }
+    else { listen.href = "#music"; listen.removeAttribute("target"); }
+    /* video */
+    var frame = $("#videoFrame"), veil = $("#videoVeil"), id = youtubeId(links.youtube);
+    var old = frame.querySelector("iframe"); if(old) old.remove();
+    if(id){
+      veil.style.display = "none";
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
+      f.title = "Featured video — Arc Angel Cannata";
+      f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+      f.allowFullscreen = true;
+      frame.appendChild(f);
+    } else {
+      veil.style.display = "";
+    }
+  }
+  $$("[data-linkrow]").forEach(function(row){
+    row.addEventListener("click", function(){
+      var k = row.getAttribute("data-linkrow");
+      if(k === "youtube" && links.youtube){ window.open(links.youtube, "_blank", "noopener"); return; }
+      if(k === "stream" && links.stream){ window.open(links.stream, "_blank", "noopener"); return; }
+      showToast("This destination is <em>to be supplied</em> by the artist — add it in the Content Editor and it goes live here instantly.");
+    });
+  });
+  $("#videoPlay").addEventListener("click", function(){
+    if(links.youtube && youtubeId(links.youtube)) return; /* iframe replaces veil */
+    showToast("The featured film is <em>to be supplied</em> — paste a YouTube link in the Content Editor to embed it here.");
+  });
+  $$("[data-social]").forEach(function(b){
+    b.addEventListener("click", function(){
+      showToast("The " + b.getAttribute("data-social") + " profile link is <em>to be supplied</em> and will be connected at launch.");
+    });
+  });
+
+  /* ---------- gallery lightbox ---------- */
+  var gItems = $$("#galleryGrid .g-item");
+  var lb = $("#lightbox"), lbImg = $("#lbImg"), lbIndex = 0;
+  function openLb(i){
+    lbIndex = (i + gItems.length) % gItems.length;
+    var img = gItems[lbIndex].querySelector("img");
+    var title = gItems[lbIndex].querySelector(".g-title").textContent;
+    var no = gItems[lbIndex].querySelector(".g-no").textContent;
+    lbImg.src = img.getAttribute("src"); lbImg.alt = img.alt;
+    $("#lbTitle").textContent = title;
+    $("#lbNo").textContent = no + " · " + (lbIndex+1) + " of " + gItems.length;
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    $("#lbClose").focus();
+  }
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+  gItems.forEach(function(item,i){
+    item.addEventListener("click", function(){ openLb(i); });
+    item.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLb(i); } });
+  });
+  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbPrev").addEventListener("click", function(){ openLb(lbIndex-1); });
+  $("#lbNext").addEventListener("click", function(){ openLb(lbIndex+1); });
+  lb.addEventListener("click", function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if(lb.classList.contains("open")){
+      if(e.key==="Escape") closeLb();
+      if(e.key==="ArrowLeft") openLb(lbIndex-1);
+      if(e.key==="ArrowRight") openLb(lbIndex+1);
+    }
+    if(e.key==="Escape"){ setMenu(false); closeEditor(); }
+  });
+
+  /* ---------- contact form (demo) ---------- */
+  var form = $("#contactForm"), status = $("#formStatus");
+  function setInvalid(name, bad){
+    var f = form.querySelector('[data-field="'+name+'"]');
+    if(f) f.classList.toggle("invalid", bad);
+    return !bad;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("#fName").value.trim(), email = $("#fEmail").value.trim(),
+        type = $("#fType").value, msg = $("#fMsg").value.trim();
+    var ok = true;
+    ok = setInvalid("name", name.length < 2) && ok;
+    ok = setInvalid("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = setInvalid("type", !type) && ok;
+    ok = setInvalid("message", msg.length < 10) && ok;
+    status.className = "form-status show " + (ok ? "ok" : "bad");
+    if(!ok){
+      status.innerHTML = "<strong>Almost there.</strong>Please complete the highlighted fields and try again.";
+      var firstBad = form.querySelector(".field.invalid input,.field.invalid select,.field.invalid textarea");
+      if(firstBad) firstBad.focus();
+      return;
+    }
+    status.innerHTML = "<strong>Thank you, " + name.split(" ")[0].replace(/[<>&]/g,"") + ".</strong>" +
+      "Your " + type.toLowerCase() + " enquiry passed validation. This is a demonstration form — nothing was sent or stored; the live mailbox is connected at launch.";
+    form.reset();
+    showToast("Enquiry validated — <em>demo only, nothing was sent.</em>");
+  });
+  ["fName","fEmail","fType","fMsg"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      var wrap = this.closest(".field"); if(wrap) wrap.classList.remove("invalid");
+    });
+  });
+
+  /* ---------- content editor ---------- */
+  var editor = $("#editor"), scrim = $("#scrim");
+  function openEditor(){ editor.classList.add("open"); scrim.classList.add("show"); }
+  function closeEditor(){ editor.classList.remove("open"); scrim.classList.remove("show"); }
+  $$("[data-editor-open]").forEach(function(b){ b.addEventListener("click", function(){ setMenu(false); openEditor(); }); });
+  $("#editorClose").addEventListener("click", closeEditor);
+  scrim.addEventListener("click", closeEditor);
+
+  function bindText(inputId, apply){
+    var el = document.getElementById(inputId);
+    el.addEventListener("input", function(){ apply(el.value); });
+    return el;
+  }
+  bindText("edAlbumTitle", function(v){
+    var t = v.trim() || "A Kaleidoscope of Madness";
+    $$('[data-bind="albumTitle"]').forEach(function(n){ n.textContent = t; });
+    document.title = "Arc Angel Cannata — " + t;
+  });
+  bindText("edAlbumIntro", function(v){
+    $('[data-bind="albumIntro"]').textContent = v;
+  });
+  bindText("edBio", function(v){
+    var host = $('[data-bind="bio"]'); host.innerHTML = "";
+    v.split(/\n\s*\n/).forEach(function(p){
+      if(!p.trim()) return;
+      var el = document.createElement("p"); el.textContent = p.trim(); host.appendChild(el);
+    });
+    if(!host.children.length){ var el2=document.createElement("p"); el2.textContent="Biography to be supplied."; host.appendChild(el2); }
+  });
+  bindText("edYoutube", function(v){ links.youtube = validUrl(v) ? v.trim() : ""; refreshLinks(); });
+  bindText("edStream", function(v){ links.stream = validUrl(v) ? v.trim() : ""; refreshLinks(); });
+  [0,1,2,3].forEach(function(i){
+    bindText("edCap"+i, function(v){
+      var cap = document.querySelector('[data-caption="'+i+'"]');
+      if(cap) cap.textContent = v;
+      plateMeta[i][1] = v;
+      if(currentPlate===i) $("#plateTitle").textContent = v;
+    });
+  });
+  function applyReview(){
+    var q = $("#edReview").value.trim(), src = $("#edReviewSrc").value.trim();
+    var list = $("#reviewList"), ph = $("#reviewPlaceholder");
+    if(q){
+      list.hidden = false; ph.style.display = "none";
+      list.innerHTML = "";
+      var bq = document.createElement("blockquote");
+      var p = document.createElement("p"); p.textContent = "“" + q + "”";
+      var cite = document.createElement("cite"); cite.textContent = src || "Source to be confirmed";
+      bq.appendChild(p); bq.appendChild(cite); list.appendChild(bq);
+    } else {
+      list.hidden = true; ph.style.display = "";
+    }
+  }
+  $("#edReview").addEventListener("input", applyReview);
+  $("#edReviewSrc").addEventListener("input", applyReview);
+  bindText("edEmail", function(v){
+    var host = $("#contactMail"), email = v.trim();
+    host.innerHTML = "";
+    host.appendChild(document.createTextNode("Direct email: "));
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      var a = document.createElement("a"); a.href = "mailto:" + email; a.textContent = email; host.appendChild(a);
+    } else {
+      var em = document.createElement("em"); em.textContent = "to be confirmed"; host.appendChild(em);
+    }
+  });
+
+  var defaults = {};
+  $$("input,textarea", editor).forEach(function(el){ defaults[el.id] = el.value; });
+  $("#editorReset").addEventListener("click", function(){
+    $$("input,textarea", editor).forEach(function(el){
+      el.value = defaults[el.id] || "";
+      el.dispatchEvent(new Event("input", { bubbles:true }));
+    });
+    showToast("Editor demo reset to the <em>original placeholder content.</em>");
+  });
+
+  refreshLinks();
+})();
+</script>
+</body>
+</html>
