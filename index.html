@@ -421,14 +421,14 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <div class="plate" data-plate="3"><img id="plateImg3" src="__IMG_k1__" alt="Surrealist painting of an impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager"></div>
       <div class="frame-line" aria-hidden="true"></div>
       <div class="plate-cap">
-        <div class="pc-no" id="plateNo">Plate I — The Album Cover</div>
+        <div class="pc-no" id="plateNo">Album Artwork · The Cover</div>
         <div class="pc-title" id="plateTitle">The Sleeper Above the Water</div>
       </div>
-      <div class="plate-dots" role="group" aria-label="Choose artwork plate">
-        <button type="button" class="on" data-dot="0" aria-label="Plate 1"><i></i></button>
-        <button type="button" data-dot="1" aria-label="Plate 2"><i></i></button>
-        <button type="button" data-dot="2" aria-label="Plate 3"><i></i></button>
-        <button type="button" data-dot="3" aria-label="Plate 4"><i></i></button>
+      <div class="plate-dots" role="group" aria-label="Choose album artwork">
+        <button type="button" class="on" data-dot="0" aria-label="Album artwork 1 — The Sleeper Above the Water"><i></i></button>
+        <button type="button" data-dot="1" aria-label="Album artwork 2 — The Reaching Hand"><i></i></button>
+        <button type="button" data-dot="2" aria-label="Album artwork 3 — Kaleidoscope Mandala"><i></i></button>
+        <button type="button" data-dot="3" aria-label="Album artwork 4 — Labyrinth of the Eclipse"><i></i></button>
       </div>
     </div>
 
@@ -448,7 +448,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           <a class="btn btn-ghost" href="#videos">Watch the Videos</a>
         </div>
         <button class="scroll-cue reveal" type="button" data-scrollto="about">
-          <span class="line" aria-hidden="true"></span>Scroll to enter the exhibition
+          <span class="line" aria-hidden="true"></span>Scroll to explore the album
         </button>
       </section>
 
@@ -458,7 +458,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <span class="chip reveal">Placeholder biography — artist copy to be supplied</span>
         <figure class="inline-art reveal">
           <img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring" loading="eager">
-          <figcaption>Plate II — The Reaching Hand. Original artwork for this release.</figcaption>
+          <figcaption>The Reaching Hand — original artwork from the album's visual world.</figcaption>
         </figure>
         <div class="bio reveal" style="margin-top:34px" data-bind="bio">
           <p>This space is reserved for Arc Angel Cannata's own biography — the musical journey, the influences and the philosophy behind the work, in the artist's own words.</p>
@@ -478,7 +478,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <p class="lede reveal">The new release first: play <em>A Kaleidoscope of Madness</em> and watch both official videos without leaving this page — then explore the full catalogue on Spotify.</p>
 
         <div class="featured reveal" id="featured">
-          <div class="f-art"><img id="featuredArt" src="__IMG_k5__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"><div class="f-art-cap">Plate III — Kaleidoscope Mandala</div></div>
+          <div class="f-art"><img id="featuredArt" src="__IMG_k5__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"><div class="f-art-cap">Album Artwork — Kaleidoscope Mandala</div></div>
           <div class="f-meta">
             <div class="f-title" data-bind="albumTitle">A Kaleidoscope of Madness</div>
             <div class="f-sub">The New Album · Distributed by DEKO Entertainment</div>
@@ -519,6 +519,8 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
             <small>Official video · Plays here</small>
           </div>
         </div>
+
+        <span class="chip reveal">Final video thumbnails pending artist input</span>
 
         <h3 class="discog-head reveal" id="discography" style="scroll-margin-top:80px">The Discography</h3>
         <div class="link-rows reveal">
@@ -563,7 +565,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <p class="lede reveal">The press has begun to answer <em>A Kaleidoscope of Madness</em>. Read each review exactly as published — nothing here is paraphrased or invented.</p>
         <figure class="inline-art reveal">
           <img src="__IMG_k1__" alt="Surrealist painting of an impossible labyrinth of arches and staircases beneath a copper eclipse" loading="eager">
-          <figcaption>Plate IV — Labyrinth of the Eclipse. Original artwork for this release.</figcaption>
+          <figcaption>Labyrinth of the Eclipse — original artwork from the album's visual world.</figcaption>
         </figure>
         <div class="review-list" id="reviewList" hidden></div>
         <div class="press-grid reveal">
@@ -654,7 +656,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 </footer>
 
 <!-- lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Review page viewer">
   <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close viewer">×</button>
   <img id="lbImg" src="__IMG_k3__" alt="" loading="eager">
   <div class="lb-cap"><div class="lb-title" id="lbTitle"></div><div class="lb-no" id="lbNo"></div></div>
@@ -710,15 +712,15 @@ Until that text is supplied, this placeholder holds the composition of the page:
       <p class="ed-hint">This drives both the embedded player on the page and the “Open in Spotify” button, so listening never requires leaving the site.</p>
     </div>
     <div class="ed-group">
-      <h4>Artwork Plates</h4>
-      <div class="ed-field"><label for="edCap0">Plate I title</label><input id="edCap0" type="text" value="The Sleeper Above the Water"></div>
-      <div class="ed-field"><label for="edArt0">Plate I image URL</label><input id="edArt0" type="url" value="__IMG_k4__"></div>
-      <div class="ed-field"><label for="edCap1">Plate II title</label><input id="edCap1" type="text" value="The Reaching Hand"></div>
-      <div class="ed-field"><label for="edArt1">Plate II image URL</label><input id="edArt1" type="url" value="__IMG_k2__"></div>
-      <div class="ed-field"><label for="edCap2">Plate III title</label><input id="edCap2" type="text" value="Kaleidoscope Mandala"></div>
-      <div class="ed-field"><label for="edArt2">Plate III image URL</label><input id="edArt2" type="url" value="__IMG_k5__"></div>
-      <div class="ed-field"><label for="edCap3">Plate IV title</label><input id="edCap3" type="text" value="Labyrinth of the Eclipse"></div>
-      <div class="ed-field"><label for="edArt3">Plate IV image URL</label><input id="edArt3" type="url" value="__IMG_k1__"></div>
+      <h4>Album Artwork</h4>
+      <div class="ed-field"><label for="edCap0">Cover artwork title</label><input id="edCap0" type="text" value="The Sleeper Above the Water"></div>
+      <div class="ed-field"><label for="edArt0">Cover artwork image URL</label><input id="edArt0" type="url" value="__IMG_k4__"></div>
+      <div class="ed-field"><label for="edCap1">Inner sleeve artwork title</label><input id="edCap1" type="text" value="The Reaching Hand"></div>
+      <div class="ed-field"><label for="edArt1">Inner sleeve artwork image URL</label><input id="edArt1" type="url" value="__IMG_k2__"></div>
+      <div class="ed-field"><label for="edCap2">Kaleidoscope artwork title</label><input id="edCap2" type="text" value="Kaleidoscope Mandala"></div>
+      <div class="ed-field"><label for="edArt2">Kaleidoscope artwork image URL</label><input id="edArt2" type="url" value="__IMG_k5__"></div>
+      <div class="ed-field"><label for="edCap3">Gatefold artwork title</label><input id="edCap3" type="text" value="Labyrinth of the Eclipse"></div>
+      <div class="ed-field"><label for="edArt3">Gatefold artwork image URL</label><input id="edArt3" type="url" value="__IMG_k1__"></div>
     </div>
     <div class="ed-group">
       <h4>Reviews</h4>
@@ -726,7 +728,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
         <textarea id="edReview" placeholder="Paste a genuine published quotation…"></textarea></div>
       <div class="ed-field"><label for="edReviewSrc">Source / publication</label>
         <input id="edReviewSrc" type="text" placeholder="Publication or reviewer name"></div>
-      <p class="ed-hint">Adding a genuine quotation exhibits it above the press cards in the Reviews section.</p>
+      <p class="ed-hint">Adding a genuine quotation shows it above the press cards in the Reviews section.</p>
     </div>
     <div class="ed-group">
       <h4>Contact</h4>
@@ -766,13 +768,13 @@ Until that text is supplied, this placeholder holds the composition of the page:
   $("#menuClose").addEventListener("click", function(){ setMenu(false); });
   $$("a", menu).forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
 
-  /* anchored artwork plates */
+  /* anchored album artwork */
   var plates = $$(".visual .plate"), dots = $$("[data-dot]");
   var plateMeta = [
-    ["Plate I — The Album Cover","The Sleeper Above the Water"],
-    ["Plate II — Inner Sleeve","The Reaching Hand"],
-    ["Plate III — The Kaleidoscope","Kaleidoscope Mandala"],
-    ["Plate IV — Gatefold Panorama","Labyrinth of the Eclipse"]
+    ["Album Artwork · The Cover","The Sleeper Above the Water"],
+    ["Album Artwork · Inner Sleeve","The Reaching Hand"],
+    ["Album Artwork · The Kaleidoscope","Kaleidoscope Mandala"],
+    ["Album Artwork · Gatefold","Labyrinth of the Eclipse"]
   ];
   var currentPlate = 0, plateLockUntil = 0;
   function setPlate(i){
