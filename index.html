@@ -153,6 +153,12 @@ h2 em{font-style:italic;color:var(--copper-2)}
 /* about */
 .bio p{font-size:16.5px;line-height:1.85;margin:0 0 20px;color:#2C3E46}
 .bio p:first-of-type::first-letter{font-family:var(--serif);font-size:56px;line-height:.85;float:left;padding:6px 12px 0 0;color:#9A5636}
+.bio p strong{font-weight:500;color:#17333E}
+.bio-journey{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-style:italic;font-size:24px;color:#9A5636;margin:0 0 6px}
+.bio-journey::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(154,86,54,.65),transparent)}
+.bio .era{font-family:var(--serif);font-weight:500;font-size:clamp(25px,2.4vw,31px);line-height:1.18;color:#17333E;margin:38px 0 16px}
+.bio .era:first-of-type{margin-top:22px}
+.bio .era .era-year{font-style:italic;color:#9A5636;white-space:nowrap}
 .facet-list{margin-top:36px;border-top:1px solid rgba(16,44,53,.25)}
 .facet{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid rgba(16,44,53,.18);align-items:baseline}
 .facet dt{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#9A5636;margin:0}
@@ -261,6 +267,31 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 .discog-head{margin-top:44px;font-family:var(--serif);font-weight:500;font-style:italic;font-size:26px;color:var(--parchment)}
 .discog-head + .link-rows{margin-top:18px}
 .discog-note{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.6;color:rgba(232,220,192,.85);max-width:52ch}
+.discog-list{margin-top:26px;border-top:1px solid rgba(215,198,163,.25)}
+.album-card{border-bottom:1px solid rgba(215,198,163,.18)}
+.album-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 4px}
+.album-meta{flex:1 1 auto;min-width:0}
+.album-name{font-family:var(--serif);font-size:24px;line-height:1.2;color:var(--parchment-2);overflow-wrap:break-word}
+.album-note{margin-top:6px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-2);line-height:1.7}
+.album-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;flex:0 1 auto}
+.album-actions .play-btn,.album-actions .open-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
+  padding:11px 18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  border:1px solid rgba(215,198,163,.45);color:var(--parchment-2);background:transparent;transition:background .3s,border-color .3s,color .3s}
+.album-actions .play-btn{border-color:var(--copper);color:#FFF6E8}
+.album-actions .play-btn:hover,.album-actions .play-btn[aria-expanded="true"]{background:var(--copper);color:#FFF6E8}
+.album-actions .open-link:hover{background:rgba(182,106,67,.22);border-color:var(--copper)}
+.album-actions .play-tri{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;flex:none}
+.album-player{display:none;padding:2px 4px 24px}
+.album-card.open .album-player{display:block;animation:riseIn .55s cubic-bezier(.2,.6,.2,1) both}
+.album-player-frame{border:1px solid rgba(215,198,163,.3);background:#121212}
+.album-player-frame iframe{display:block;width:100%;height:352px;border:0}
+.album-player-note{margin:14px 2px 0;font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.6;color:rgba(232,220,192,.82)}
+@media (max-width:820px){
+  .album-row{flex-direction:column;align-items:stretch;gap:14px}
+  .album-actions{justify-content:stretch}
+  .album-actions .play-btn,.album-actions .open-link{flex:1 1 0;padding:11px 10px;letter-spacing:.16em}
+  .album-name{font-size:22px}
+}
 .press-grid{margin-top:40px;display:grid;gap:18px}
 .press-card{display:block;width:100%;text-align:left;text-decoration:none;background:rgba(11,32,41,.4);
   border:1px solid rgba(215,198,163,.3);padding:26px 26px 22px;color:var(--parchment-2);
@@ -453,19 +484,26 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <section class="sec-light" id="about" data-plate-target="1">
         <div class="kicker reveal">About</div>
         <h2 class="reveal">The Artist <em>Behind the Music</em></h2>
-        <span class="chip reveal">Biography — pending artist copy</span>
         <figure class="inline-art reveal">
           <img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring" loading="eager">
           <figcaption>The Reaching Hand — original artwork from the album's visual world.</figcaption>
         </figure>
         <div class="bio reveal" style="margin-top:34px" data-bind="bio">
-          <p>This space is reserved for Arc Angel Cannata's own biography — the musical journey, the influences and the philosophy behind the work, in the artist's own words.</p>
-          <p>Until that text is supplied, this placeholder holds the composition of the page: an editorial portrait in prose, set beside the artwork it describes. Nothing here is presented as fact.</p>
+          <div class="bio-journey">Journey</div>
+          <h3 class="era">Early Foundations &amp; Arc Angel <span class="era-year">(1983)</span></h3>
+          <p><strong>Origins:</strong> Starting out in the 1970s (including the Connecticut progressive rock era around Jasper Wrath), Cannata built a songwriting approach rooted in hooks, dynamics, and cinematic mood.</p>
+          <p><strong>The Debut:</strong> Arc Angel's 1983 self-titled debut established the signature AOR/melodic rock DNA—strong vocal hooks, prominent keys, and driving guitars.</p>
+          <h3 class="era">Solo Expansion &amp; Art-Rock Eras</h3>
+          <p><strong>Broader Textures:</strong> Under solo and project banners—including <em>Images of Forever</em>, <em>Watching the World</em>, <em>Tamorok</em>, and <em>Mysterium Magnum</em>—Cannata leaned further into progressive textures and experimental art-rock landscapes without losing melodic focus.</p>
+          <p><strong>Reviving the Banner:</strong> <em>Harlequins of Light</em> (2013) brought the Arc Angel identity back into conversation by pairing those progressive layers with classic AOR energy.</p>
+          <h3 class="era">A Kaleidoscope of Madness <span class="era-year">(2026)</span></h3>
+          <p><strong>The Hybrid Chapter:</strong> Arriving 13 years after <em>Harlequins of Light</em>, <em>A Kaleidoscope of Madness</em> explicitly pairs both halves of the moniker—bridging early AOR/prog structures with modern synths, heavy guitars, and visual storytelling.</p>
+          <p><strong>Themes &amp; Tracklist:</strong> Cuts like “Silicon Soldier,” “Energy,” “Dopamine,” “Elliptical Mind,” and “Zenith Mind” tackle technology, perception, and identity alongside character- and place-driven tracks (“Salvador,” “Benjamin Franklin,” “UFOs and Caviar,” “What John Would Say,” “Kensington Market”).</p>
         </div>
         <dl class="facet-list reveal">
-          <div class="facet"><dt>Musical Journey</dt><dd>To be supplied by the artist</dd></div>
-          <div class="facet"><dt>Influences</dt><dd>To be supplied by the artist</dd></div>
-          <div class="facet"><dt>Philosophy</dt><dd>To be supplied by the artist</dd></div>
+          <div class="facet"><dt>Origins</dt><dd>1970s Connecticut progressive rock era</dd></div>
+          <div class="facet"><dt>The Debut</dt><dd>Arc Angel — 1983</dd></div>
+          <div class="facet"><dt>Latest Album</dt><dd>A Kaleidoscope of Madness — 2026</dd></div>
           <div class="facet"><dt>Distribution Partner</dt><dd>DEKO Entertainment</dd></div>
         </dl>
       </section>
@@ -473,7 +511,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <section class="sec-dark" id="music" data-plate-target="2">
         <div class="kicker reveal">Music &amp; Videos</div>
         <h2 class="reveal">Sound. Vision. <em>Experience.</em></h2>
-        <p class="lede reveal">The new release first: play <em>A Kaleidoscope of Madness</em> and watch both official videos without leaving this page — then explore the full catalogue on Spotify.</p>
+        <p class="lede reveal">The new release first: play <em>A Kaleidoscope of Madness</em>, watch both official videos, and play the full catalogue below — all without leaving this page.</p>
 
         <div class="featured reveal" id="featured">
           <div class="f-art"><img id="featuredArt" src="__IMG_k5__" alt="Kaleidoscopic mandala album artwork with classical fragments and copper rings" loading="eager"><div class="f-art-cap">Album Artwork — Kaleidoscope Mandala</div></div>
@@ -520,32 +558,136 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 
 
         <h3 class="discog-head reveal" id="discography" style="scroll-margin-top:80px">The Discography</h3>
-        <p class="discog-note reveal">Every album link opens Spotify in a new tab — this page stays open behind it, so close the Spotify tab and you are right back here.</p>
-        <div class="link-rows reveal">
-          <a class="link-row" href="https://open.spotify.com/search/ArcAngel" target="_blank" rel="noopener">
-            <span class="lr-name">Arc Angel</span><span class="lr-note">Arc Angel · 1983 · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">
-            <span class="lr-name">A Kaleidoscope of Madness</span><span class="lr-note">Arc Angel Cannata · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/2Fc0ji8cFJLgwDhAktIjGW" target="_blank" rel="noopener">
-            <span class="lr-name">Tamorok</span><span class="lr-note">Arc Angel Cannata · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/4AU7J01Oq2Yplsj18pQe4a" target="_blank" rel="noopener">
-            <span class="lr-name">Mysterium Magnum</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/4AZPFQVXHeq8tMKvw3Cmts" target="_blank" rel="noopener">
-            <span class="lr-name">Images of Forever</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/5ZP9ND7jthAOdskY15MW9F" target="_blank" rel="noopener">
-            <span class="lr-name">My Back Pages</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/5yDjgn06arUKLrRhcRvi3w" target="_blank" rel="noopener">
-            <span class="lr-name">Harlequins of Light</span><span class="lr-note">Arc Angel · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
-          <a class="link-row" href="https://open.spotify.com/album/6uYnbETc8eTENMHnJb2pvp" target="_blank" rel="noopener">
-            <span class="lr-name">Watching The World</span><span class="lr-note">Cannata · Spotify</span><span class="lr-arrow">↗</span>
-          </a>
+        <p class="discog-note reveal">The whole catalogue stays here: press “Play here” on any album and it plays right on this page, so there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+        <div class="discog-list reveal">
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">Arc Angel</div>
+                <div class="album-note">Arc Angel · 1983 · Top Tracks</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-artist="10xMq3lB56GBhXolAsfi1R" data-album-name="Arc Angel — top tracks" aria-expanded="false" aria-controls="player-arc-angel"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/search/ArcAngel" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-arc-angel">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Arc Angel's top tracks — including the 1983 cuts — play right here on this page, so there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">A Kaleidoscope of Madness</div>
+                <div class="album-note">Arc Angel Cannata · The New Album</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="1zaLuDM0JoQicibRMYNt8P" data-album-name="A Kaleidoscope of Madness" aria-expanded="false" aria-controls="player-a-kaleidoscope-of-madness"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-a-kaleidoscope-of-madness">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">Tamorok</div>
+                <div class="album-note">Arc Angel Cannata</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="2Fc0ji8cFJLgwDhAktIjGW" data-album-name="Tamorok" aria-expanded="false" aria-controls="player-tamorok"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/2Fc0ji8cFJLgwDhAktIjGW" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-tamorok">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">Mysterium Magnum</div>
+                <div class="album-note">Cannata</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="4AU7J01Oq2Yplsj18pQe4a" data-album-name="Mysterium Magnum" aria-expanded="false" aria-controls="player-mysterium-magnum"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/4AU7J01Oq2Yplsj18pQe4a" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-mysterium-magnum">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">Images of Forever</div>
+                <div class="album-note">Cannata</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="4AZPFQVXHeq8tMKvw3Cmts" data-album-name="Images of Forever" aria-expanded="false" aria-controls="player-images-of-forever"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/4AZPFQVXHeq8tMKvw3Cmts" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-images-of-forever">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">My Back Pages</div>
+                <div class="album-note">Cannata</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="5ZP9ND7jthAOdskY15MW9F" data-album-name="My Back Pages" aria-expanded="false" aria-controls="player-my-back-pages"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/5ZP9ND7jthAOdskY15MW9F" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-my-back-pages">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">Harlequins of Light</div>
+                <div class="album-note">Arc Angel</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="5yDjgn06arUKLrRhcRvi3w" data-album-name="Harlequins of Light" aria-expanded="false" aria-controls="player-harlequins-of-light"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/5yDjgn06arUKLrRhcRvi3w" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-harlequins-of-light">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
+          <div class="album-card" data-album-card>
+            <div class="album-row">
+              <div class="album-meta">
+                <div class="album-name">Watching The World</div>
+                <div class="album-note">Cannata</div>
+              </div>
+              <div class="album-actions">
+                <button class="play-btn" type="button" data-album-toggle data-spotify-album="6uYnbETc8eTENMHnJb2pvp" data-album-name="Watching The World" aria-expanded="false" aria-controls="player-watching-the-world"><span class="play-tri" aria-hidden="true"></span><span data-toggle-label>Play here</span></button>
+                <a class="open-link" href="https://open.spotify.com/album/6uYnbETc8eTENMHnJb2pvp" target="_blank" rel="noopener">Open in Spotify ↗</a>
+              </div>
+            </div>
+            <div class="album-player" id="player-watching-the-world">
+              <div class="album-player-frame" data-player-frame></div>
+              <p class="album-player-note">Playing right here on this page — there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
+            </div>
+          </div>
         </div>
 
         <h3 class="discog-head reveal">Merchandise</h3>
@@ -686,9 +828,25 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
     <div class="ed-group">
       <h4>Biography</h4>
       <div class="ed-field"><label for="edBio">Biography text (blank line = new paragraph)</label>
-        <textarea id="edBio" style="min-height:150px">This space is reserved for Arc Angel Cannata's own biography — the musical journey, the influences and the philosophy behind the work, in the artist's own words.
+        <textarea id="edBio" style="min-height:220px">Journey
 
-Until that text is supplied, this placeholder holds the composition of the page: an editorial portrait in prose, set beside the artwork it describes. Nothing here is presented as fact.</textarea></div>
+Early Foundations &amp; Arc Angel (1983)
+
+Origins: Starting out in the 1970s (including the Connecticut progressive rock era around Jasper Wrath), Cannata built a songwriting approach rooted in hooks, dynamics, and cinematic mood.
+
+The Debut: Arc Angel's 1983 self-titled debut established the signature AOR/melodic rock DNA—strong vocal hooks, prominent keys, and driving guitars.
+
+Solo Expansion &amp; Art-Rock Eras
+
+Broader Textures: Under solo and project banners—including Images of Forever, Watching the World, Tamorok, and Mysterium Magnum—Cannata leaned further into progressive textures and experimental art-rock landscapes without losing melodic focus.
+
+Reviving the Banner: Harlequins of Light (2013) brought the Arc Angel identity back into conversation by pairing those progressive layers with classic AOR energy.
+
+A Kaleidoscope of Madness (2026)
+
+The Hybrid Chapter: Arriving 13 years after Harlequins of Light, A Kaleidoscope of Madness explicitly pairs both halves of the moniker—bridging early AOR/prog structures with modern synths, heavy guitars, and visual storytelling.
+
+Themes &amp; Tracklist: Cuts like “Silicon Soldier,” “Energy,” “Dopamine,” “Elliptical Mind,” and “Zenith Mind” tackle technology, perception, and identity alongside character- and place-driven tracks (“Salvador,” “Benjamin Franklin,” “UFOs and Caviar,” “What John Would Say,” “Kensington Market”).</textarea></div>
     </div>
     <div class="ed-group">
       <h4>Videos — YouTube</h4>
@@ -881,6 +1039,45 @@ Until that text is supplied, this placeholder holds the composition of the page:
     });
   });
 
+  /* ---------- discography: embedded Spotify players, click to load ---------- */
+  function closeAlbum(card){
+    var btn = card.querySelector("[data-album-toggle]");
+    var frameHost = card.querySelector("[data-player-frame]");
+    if(frameHost) frameHost.innerHTML = "";
+    card.classList.remove("open");
+    if(btn){
+      btn.setAttribute("aria-expanded", "false");
+      var label = btn.querySelector("[data-toggle-label]");
+      if(label) label.textContent = "Play here";
+    }
+  }
+  $$("[data-album-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest("[data-album-card]");
+      if(!card) return;
+      if(card.classList.contains("open")){ closeAlbum(card); return; }
+      $$("[data-album-card].open").forEach(closeAlbum);
+      var frameHost = card.querySelector("[data-player-frame]");
+      var albumId = btn.getAttribute("data-spotify-album");
+      var artistId = btn.getAttribute("data-spotify-artist");
+      var embedType = albumId ? "album" : "artist";
+      var embedId = albumId || artistId;
+      if(frameHost && /^[A-Za-z0-9]+$/.test(embedId || "")){
+        var f = document.createElement("iframe");
+        f.src = "https://open.spotify.com/embed/" + embedType + "/" + embedId + "?utm_source=generator&theme=0";
+        f.title = "Spotify player — " + (btn.getAttribute("data-album-name") || "album");
+        f.loading = "eager";
+        f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        f.allowFullscreen = true;
+        frameHost.appendChild(f);
+      }
+      card.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+      var label = btn.querySelector("[data-toggle-label]");
+      if(label) label.textContent = "Close player";
+    });
+  });
+
   /* ---------- review page viewer ---------- */
   var lb = $("#lightbox"), lbImg = $("#lbImg");
   function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
@@ -956,9 +1153,29 @@ Until that text is supplied, this placeholder holds the composition of the page:
   });
   bindText("edBio", function(v){
     var host = $('[data-bind="bio"]'); host.innerHTML = "";
+    var eras = ["Early Foundations & Arc Angel (1983)", "Solo Expansion & Art-Rock Eras", "A Kaleidoscope of Madness (2026)"];
     v.split(/\n\s*\n/).forEach(function(p){
-      if(!p.trim()) return;
-      var el = document.createElement("p"); el.textContent = p.trim(); host.appendChild(el);
+      var text = p.trim();
+      if(!text) return;
+      if(text === "Journey"){
+        var j = document.createElement("div"); j.className = "bio-journey"; j.textContent = text; host.appendChild(j); return;
+      }
+      if(eras.indexOf(text) !== -1){
+        var h = document.createElement("h3"); h.className = "era";
+        var m = text.match(/^(.*?)\s*(\(\d{4}\))$/);
+        if(m){
+          h.appendChild(document.createTextNode(m[1] + " "));
+          var yr = document.createElement("span"); yr.className = "era-year"; yr.textContent = m[2]; h.appendChild(yr);
+        } else { h.textContent = text; }
+        host.appendChild(h); return;
+      }
+      var el = document.createElement("p");
+      var lm = text.match(/^([^:]{2,32}:)\s+([\s\S]+)$/);
+      if(lm){
+        var strong = document.createElement("strong"); strong.textContent = lm[1];
+        el.appendChild(strong); el.appendChild(document.createTextNode(" " + lm[2]));
+      } else { el.textContent = text; }
+      host.appendChild(el);
     });
     if(!host.children.length){ var el2=document.createElement("p"); el2.textContent="Biography to be supplied."; host.appendChild(el2); }
   });
@@ -1007,7 +1224,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
 
   /* Preview-editor persistence: this browser only (localStorage).
      The launch CMS persists for every visitor; this preview does not. */
-  var STORE_KEY = "aac-preview-editor-v1";
+  var STORE_KEY = "aac-preview-editor-v2";
   var defaults = {};
   $$("input,textarea", editor).forEach(function(el){ defaults[el.id] = el.value; });
   var savedNote = $("#edSaved"), saveTimer = null;
