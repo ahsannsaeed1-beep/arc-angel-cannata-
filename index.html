@@ -242,10 +242,9 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 .foot-bar .fb-mid a{border-bottom:0;letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}
 
 .deko-credit{margin-top:22px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(215,198,163,.8)}
-.deko-credit a{color:var(--copper-2);text-decoration:none;border-bottom:1px solid rgba(182,106,67,.65);padding-bottom:3px}
-.deko-credit a:hover{color:#fff}
+.deko-name{color:var(--copper-2)}
 .rail-deko{margin-top:14px;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;line-height:1.9;color:rgba(215,198,163,.62)}
-.rail-deko a{color:var(--copper-2);text-decoration:none}
+.rail-deko .deko-name{color:var(--copper-2)}
 .spotify-embed{margin-top:16px;border:1px solid rgba(215,198,163,.3);background:#121212}
 .spotify-embed iframe{display:block;width:100%;height:352px;border:0}
 .continue-row{margin-top:18px;padding:16px 6px 6px;border-top:1px solid rgba(215,198,163,.25)}
@@ -256,13 +255,12 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
 .continue-row .cr-links a:hover{background:rgba(182,106,67,.22);border-color:var(--copper)}
 .ed-saved{font-family:var(--serif);font-style:italic;font-size:15px;color:#9A5636}
 .play-here{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:16.5px;color:rgba(232,220,192,.85)}
-.facet dd a{color:#9A5636;text-decoration:none;border-bottom:1px solid rgba(154,86,54,.5)}
 .foot-deko{margin-top:12px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(215,198,163,.72)}
-.foot-deko a{color:var(--copper-2);text-decoration:none;border-bottom:1px solid rgba(182,106,67,.65);padding-bottom:3px}
-.foot-deko a:hover{color:#fff}
+.foot-deko .deko-name{color:var(--copper-2)}
 .video-frame{cursor:pointer}
 .discog-head{margin-top:44px;font-family:var(--serif);font-weight:500;font-style:italic;font-size:26px;color:var(--parchment)}
 .discog-head + .link-rows{margin-top:18px}
+.discog-note{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.6;color:rgba(232,220,192,.85);max-width:52ch}
 .press-grid{margin-top:40px;display:grid;gap:18px}
 .press-card{display:block;width:100%;text-align:left;text-decoration:none;background:rgba(11,32,41,.4);
   border:1px solid rgba(215,198,163,.3);padding:26px 26px 22px;color:var(--parchment-2);
@@ -388,7 +386,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
   <div class="rail-foot">
     <div class="rail-album" data-bind="albumTitle">A Kaleidoscope of Madness</div>
     <div class="rail-year">The new album · Out now</div>
-    <div class="rail-deko">Distributed by<br><a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></div>
+    <div class="rail-deko">Distributed by<br><span class="deko-name">DEKO Entertainment</span></div>
     <button class="editor-open" type="button" data-editor-open>Preview Editor</button>
   </div>
 </header>
@@ -442,7 +440,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
         <div class="album-label reveal">The new album</div>
         <div class="album-title reveal" data-bind="albumTitle">A Kaleidoscope of Madness</div>
         <p class="lede reveal" data-bind="albumIntro">A surrealist song-cycle of stone, water and refracted light — progressive art-rock composed like a gatefold painting, to be entered slowly and explored in full.</p>
-        <p class="deko-credit reveal">Distributed by <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></p>
+        <p class="deko-credit reveal">Distributed by <span class="deko-name">DEKO Entertainment</span></p>
         <div class="cta-row reveal">
           <a class="btn btn-solid" href="#music"><span class="play" aria-hidden="true"></span>Listen Now</a>
           <a class="btn btn-ghost" href="#videos">Watch the Videos</a>
@@ -455,7 +453,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <section class="sec-light" id="about" data-plate-target="1">
         <div class="kicker reveal">About</div>
         <h2 class="reveal">The Artist <em>Behind the Music</em></h2>
-        <span class="chip reveal">Placeholder biography — artist copy to be supplied</span>
+        <span class="chip reveal">Biography — pending artist copy</span>
         <figure class="inline-art reveal">
           <img src="__IMG_k2__" alt="Surrealist painting of a marble hand reaching toward a copper ring" loading="eager">
           <figcaption>The Reaching Hand — original artwork from the album's visual world.</figcaption>
@@ -468,7 +466,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           <div class="facet"><dt>Musical Journey</dt><dd>To be supplied by the artist</dd></div>
           <div class="facet"><dt>Influences</dt><dd>To be supplied by the artist</dd></div>
           <div class="facet"><dt>Philosophy</dt><dd>To be supplied by the artist</dd></div>
-          <div class="facet"><dt>Distribution Partner</dt><dd><a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></dd></div>
+          <div class="facet"><dt>Distribution Partner</dt><dd>DEKO Entertainment</dd></div>
         </dl>
       </section>
 
@@ -486,7 +484,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           <div class="spotify-embed">
             <iframe id="spotifyFrame" title="Spotify player — A Kaleidoscope of Madness by Arc Angel Cannata" src="https://open.spotify.com/embed/album/1zaLuDM0JoQicibRMYNt8P?utm_source=generator&amp;theme=0" loading="eager" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p class="play-here">Press play — the album plays right here on this page, so there is nowhere to come back from.</p>
+          <p class="play-here">Press play — the album plays right here on this page, so there is nowhere to come back from. “Open in Spotify” opens in a new tab, with this page staying open behind it.</p>
           <div class="continue-row">
             <span class="cr-label">Finished listening? Keep exploring</span>
             <div class="cr-links">
@@ -520,11 +518,11 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
           </div>
         </div>
 
-        <span class="chip reveal">Final video thumbnails pending artist input</span>
 
         <h3 class="discog-head reveal" id="discography" style="scroll-margin-top:80px">The Discography</h3>
+        <p class="discog-note reveal">Every album link opens Spotify in a new tab — this page stays open behind it, so close the Spotify tab and you are right back here.</p>
         <div class="link-rows reveal">
-          <a class="link-row" href="https://open.spotify.com/album/1J8lRkEGtKNVijr5j2hJtI" target="_blank" rel="noopener">
+          <a class="link-row" href="https://open.spotify.com/search/ArcAngel" target="_blank" rel="noopener">
             <span class="lr-name">Arc Angel</span><span class="lr-note">Arc Angel · 1983 · Spotify</span><span class="lr-arrow">↗</span>
           </a>
           <a class="link-row" href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">
@@ -594,7 +592,7 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
       <section class="sec-light" id="contact" data-plate-target="0">
         <div class="kicker reveal">Contact</div>
         <h2 class="reveal">Let's Create Something <em>Extraordinary</em></h2>
-        <p class="lede reveal">For press, collaborations and general enquiries — write below. For distribution and merchandise, visit <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener" style="color:#9A5636">DEKO Entertainment</a>.</p>
+        <p class="lede reveal">For press, collaborations and general enquiries — write below. The album is distributed by DEKO Entertainment; merchandise is available from the <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener" style="color:#9A5636">Official Merch Store ↗</a> (opens in a new tab).</p>
         <p class="contact-mail reveal" id="contactMail">Direct email: <em>to be confirmed</em></p>
 
         <form id="contactForm" novalidate class="reveal">
@@ -639,11 +637,10 @@ footer{margin-left:var(--rail);background:linear-gradient(180deg,#0D242E,#0B2029
     <div>
       <div class="foot-brand">Arc Angel <em>Cannata</em></div>
       <div class="foot-tag" data-bind="albumTitle">A Kaleidoscope of Madness</div>
-      <div class="foot-deko">Distributed by <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">DEKO Entertainment</a></div>
+      <div class="foot-deko">Distributed by <span class="deko-name">DEKO Entertainment</span></div>
     </div>
     <div class="socials" aria-label="Listen, watch and shop">
       <a href="https://open.spotify.com/album/1zaLuDM0JoQicibRMYNt8P" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://www.youtube.com/@jeffcannataarcangel" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.dekoentertainment.com/inthesquare/cannata" target="_blank" rel="noopener">Merch</a>
       <button type="button" data-editor-open>Preview Editor</button>
     </div>
@@ -703,7 +700,7 @@ Until that text is supplied, this placeholder holds the composition of the page:
         <input id="edYoutube2" type="url" value="https://youtu.be/6FIAZTxdGOo"></div>
       <div class="ed-field"><label for="edThumb2">Video 2 · UFOs and Caviar — thumbnail image URL</label>
         <input id="edThumb2" type="url" value="__IMG_k6__"></div>
-      <p class="ed-hint">Each thumbnail sits over its own video and both play embedded on this page. When the artist's final thumbnails arrive, paste their image links here to preview them in place.</p>
+      <p class="ed-hint">Each thumbnail sits over its own video and both play embedded on this page — visitors never leave the site to watch.</p>
     </div>
     <div class="ed-group">
       <h4>Spotify</h4>
